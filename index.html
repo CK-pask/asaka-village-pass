@@ -543,7 +543,7 @@ input[type="range"]::-moz-range-thumb{
               <span class="draw-res__role" id="resRole">急行は通過するけど光る係</span>
             </div>
             <span class="draw-res__rare" id="resRare" hidden>★★★ RARE</span>
-            <span class="draw-res__count" id="resCount">全24種</span>
+            <span class="draw-res__count" id="resCount">全100種</span>
           </div>
 
           <fieldset class="kinds">
@@ -605,8 +605,9 @@ input[type="range"]::-moz-range-thumb{
 (() => {
   'use strict';
 
-  /* 全24種（レア3種＋朝霞あるある＆クリスマスマーケット21種・すべて全年齢OK） */
+  /* 全100種（レア10種＋朝霞あるある＆クリスマスマーケット90種・すべて全年齢OK） */
   const TYPES = [
+    /* === RARE（10種） === */
     {
       id: 'gold', tier: 'rare',
       name: '黄金の綿毛',
@@ -633,6 +634,64 @@ input[type="range"]::-moz-range-thumb{
       headline: '400個限定の奇跡、いただきました。',
       aura: '#ffb7ce', rgb: '255,183,206', serial: '0400'
     },
+    {
+      id: 'express-stop', tier: 'rare',
+      name: '急行停める綿毛',
+      role: '今夜だけ朝霞に急行を止めたい係',
+      quote: 'まぶしすぎて東上線も思わず二度見。',
+      headline: '今夜、朝霞駅が東上線の主役です。',
+      aura: '#ffe9a8', rgb: '255,233,168', serial: '0100'
+    },
+    {
+      id: 'guardian-road', tier: 'rare',
+      name: '並木道の守り神綿毛',
+      role: 'シンボルロード光の総監督係',
+      quote: '木々もカチューシャも、全部いい光。',
+      headline: '朝霞の夜を、ひとつ残らず照らします。',
+      aura: '#9ef2d0', rgb: '158,242,208', serial: '0008'
+    },
+    {
+      id: 'countdown-boss', tier: 'rare',
+      name: '18時の司令塔綿毛',
+      role: 'カウントダウン一番乗り成功係',
+      quote: 'みんなが一斉に光った瞬間、鳥肌たった。',
+      headline: '朝霞の「綿毛の海」のど真ん中にいます。',
+      aura: '#ffd27f', rgb: '255,210,127', serial: '1801'
+    },
+    {
+      id: 'asaka-santa', tier: 'rare',
+      name: '朝霞のサンタ見習い綿毛',
+      role: '笑顔とひかりをお届けする係',
+      quote: 'トナカイの代わりに綿毛を光らせてきた。',
+      headline: '12月12日、朝霞にサンタが来ました。',
+      aura: '#ff9eb5', rgb: '255,158,181', serial: '1225'
+    },
+    {
+      id: 'winter-melt', tier: 'rare',
+      name: '冬将軍も溶かす綿毛',
+      role: '寒さをあたたかさで上書きする係',
+      quote: '息は白いけど、心はぽっかぽか。',
+      headline: '冬の寒さごと、あかりで包みこみました。',
+      aura: '#ffc49b', rgb: '255,196,155', serial: '0012'
+    },
+    {
+      id: 'one-percent-star', tier: 'rare',
+      name: '100分の1の星綿毛',
+      role: '百種の中から選ばれたラッキー係',
+      quote: '今日ここへ来ただけで、もう大当たり。',
+      headline: '今夜、朝霞でいちばん運のいいひと。',
+      aura: '#d7ccff', rgb: '215,204,255', serial: '0099'
+    },
+    {
+      id: 'first-citizen', tier: 'rare',
+      name: '初代名誉村民綿毛',
+      role: '光の綿毛ヴィレッジ永世住民係',
+      quote: '来年の冬も、絶対ここに帰ってくる。',
+      headline: '朝霞の冬の伝説、目撃しました。',
+      aura: '#b8f0ff', rgb: '184,240,255', serial: '0000'
+    },
+
+    /* === 電車・駅・周辺エリアあるある（20種） === */
     {
       id: 'junkyu', tier: 'normal',
       name: '準急の綿毛',
@@ -666,6 +725,46 @@ input[type="range"]::-moz-range-thumb{
       aura: '#d6ecff', rgb: '214,236,255', serial: '0311'
     },
     {
+      id: 'musashino', tier: 'normal',
+      name: '武蔵野線の綿毛',
+      role: '北朝霞からのりかえて参戦係',
+      quote: '東上線に乗りついで来たかいがあった！',
+      headline: '武蔵野線ユーザーも、今夜は朝霞へ。',
+      aura: '#ffd79a', rgb: '255,215,154', serial: '0205'
+    },
+    {
+      id: 'futatsu-no-eki', tier: 'normal',
+      name: '二刀流の綿毛',
+      role: '朝霞と朝霞台どっちも使いこなす係',
+      quote: '地元の駅がふたつある強み、発揮してる。',
+      headline: 'アクセスばっちり、朝霞の冬まつり。',
+      aura: '#b6e6d8', rgb: '182,230,216', serial: '0202'
+    },
+    {
+      id: 'kakutei', tier: 'normal',
+      name: '各駅停車の綿毛',
+      role: 'のんびり各停で来たのに主役係',
+      quote: 'あせらず来ても、光の海には間に合う。',
+      headline: 'ゆっくり来ても、いちばん楽しめる夜。',
+      aura: '#c8dfff', rgb: '200,223,255', serial: '0118'
+    },
+    {
+      id: 'kawagoe-tokkyu', tier: 'normal',
+      name: '川越特急みおくり綿毛',
+      role: '通過列車に手をふりながら光る係',
+      quote: '今日は朝霞で降りるほうが大正解だから！',
+      headline: '通過する電車より、ここの方がまぶしい。',
+      aura: '#d9c6ff', rgb: '217,198,255', serial: '0303'
+    },
+    {
+      id: 'melody', tier: 'normal',
+      name: '発車メロディ綿毛',
+      role: '駅に着いた瞬間テンション上がる係',
+      quote: '改札出たときから、もうクリスマス気分。',
+      headline: '朝霞駅の改札から、わくわくが始まる。',
+      aura: '#f5d29d', rgb: '245,210,157', serial: '0142'
+    },
+    {
       id: 'neighbor', tier: 'normal',
       name: 'おとなり対抗綿毛',
       role: '和光市にも志木にも負けない係',
@@ -682,13 +781,79 @@ input[type="range"]::-moz-range-thumb{
       aura: '#f6c3a4', rgb: '246,195,164', serial: '0912'
     },
     {
-      id: 'kurome', tier: 'normal',
-      name: '黒目川の綿毛',
-      role: '春は黒目川・冬はシンボルロード係',
-      quote: '桜のつぎは、光の綿毛を見にきたよ。',
-      headline: '一年じゅう、朝霞の景色がすき。',
-      aura: '#a8e6cf', rgb: '168,230,207', serial: '0415'
+      id: 'saitama-tomin', tier: 'normal',
+      name: '埼玉都民の綿毛',
+      role: '池袋まで20分だけど地元愛係',
+      quote: '近さもすごいけど、今夜の朝霞はもっとすごい。',
+      headline: 'わざわざ遠くへ行かなくていい冬がある。',
+      aura: '#c2e4ff', rgb: '194,228,255', serial: '0021'
     },
+    {
+      id: 'charinko', tier: 'normal',
+      name: 'チャリで来た綿毛',
+      role: '自転車でふらっと見に来たら本気係',
+      quote: 'ご近所だからって、手ぶらじゃ帰れない。',
+      headline: '自転車で来られる距離に、こんな夢の世界。',
+      aura: '#a3e8c9', rgb: '163,232,201', serial: '0410'
+    },
+    {
+      id: 'sanpo-gumi', tier: 'normal',
+      name: 'ご近所さんぽ綿毛',
+      role: '犬の散歩ついでに目が奪われた係',
+      quote: 'いつもの道が、今日は映画のワンシーン。',
+      headline: '朝霞のいつもの道が、宝石箱になった。',
+      aura: '#f7d8b5', rgb: '247,216,181', serial: '0502'
+    },
+    {
+      id: 'ekimae-bright', tier: 'normal',
+      name: '駅前のあかり綿毛',
+      role: '朝霞駅を出て5秒で感動する係',
+      quote: '駅前がこんなに光ってるの、うれしすぎる。',
+      headline: '駅を出た瞬間から、冬の光がお出迎え。',
+      aura: '#ffe1a8', rgb: '255,225,168', serial: '0105'
+    },
+    {
+      id: 'shiki-niiza', tier: 'normal',
+      name: 'となり町から綿毛',
+      role: '志木・新座・和光から遊びに来た係',
+      quote: 'おとなりの朝霞、今年の冬かなり本気だぞ。',
+      headline: '近所の街からも、みんなが集まる冬の夜。',
+      aura: '#b3d7ff', rgb: '179,215,255', serial: '0719'
+    },
+    {
+      id: 'kawagoe-kaeri', tier: 'normal',
+      name: '小江戸帰りの綿毛',
+      role: '川越からの帰り道に途中下車係',
+      quote: '昼は小江戸、夜は朝霞でイルミ満喫！',
+      headline: '東上線さんぽのシメは、朝霞のあかり。',
+      aura: '#e8c4ff', rgb: '232,196,255', serial: '0338'
+    },
+    {
+      id: 'shutten-area', tier: 'normal',
+      name: '北口も気になる綿毛',
+      role: '朝霞の南北どっちもチェック係',
+      quote: '駅前を歩きつくすのが今日のミッション。',
+      headline: '朝霞の街ごと、きょうはクリスマス色。',
+      aura: '#a9e2dc', rgb: '169,226,220', serial: '0614'
+    },
+    {
+      id: 'last-bus', tier: 'normal',
+      name: 'バス待ち綿毛',
+      role: '帰りのバスまでギリギリ居残る係',
+      quote: 'あと5分だけ光を見てから帰ろうかな。',
+      headline: '帰り道まで、あたたかい余韻がつづく。',
+      aura: '#b8c8ff', rgb: '184,200,255', serial: '0945'
+    },
+    {
+      id: 'asaka-pride', tier: 'normal',
+      name: 'あさか愛の綿毛',
+      role: '朝霞のここが好きを語りだす係',
+      quote: '緑も人もあたたかい朝霞、やっぱり最高。',
+      headline: 'この街の冬を、もっと好きになる一日。',
+      aura: '#f5c79e', rgb: '245,199,158', serial: '0151'
+    },
+
+    /* === 朝霞のスポット・文化・地名あるある（25種） === */
     {
       id: 'saikasai', tier: 'normal',
       name: '彩夏祭の綿毛',
@@ -704,6 +869,14 @@ input[type="range"]::-moz-range-thumb{
       quote: '冬のイルミ見ながら、ちょっとリズム刻んでる。',
       headline: '朝霞の血が、冬もさわいでます。',
       aura: '#ffba92', rgb: '255,186,146', serial: '0803'
+    },
+    {
+      id: 'hanabi', tier: 'normal',
+      name: '市街地花火の綿毛',
+      role: '夏の花火くらい近くで光りたい係',
+      quote: '夏のど真ん中花火に負けないキラキラ感！',
+      headline: '夏の空のつぎは、冬の並木道が光る。',
+      aura: '#ffa89e', rgb: '255,168,158', serial: '0900'
     },
     {
       id: 'popo', tier: 'normal',
@@ -722,6 +895,22 @@ input[type="range"]::-moz-range-thumb{
       aura: '#ffe5a5', rgb: '255,229,165', serial: '0600'
     },
     {
+      id: 'popotan-fan', tier: 'normal',
+      name: 'ぽぽたん推し綿毛',
+      role: '開村のぽぽたんを全力撮影係',
+      quote: 'ぽぽたんが可愛すぎて、何枚でも撮っちゃう。',
+      headline: '朝から夜まで、朝霞の可愛さが渋滞中。',
+      aura: '#ffd894', rgb: '255,216,148', serial: '1000'
+    },
+    {
+      id: 'kurome', tier: 'normal',
+      name: '黒目川の綿毛',
+      role: '春は黒目川・冬はシンボルロード係',
+      quote: '桜のつぎは、光の綿毛を見にきたよ。',
+      headline: '一年じゅう、朝霞の景色がすき。',
+      aura: '#a8e6cf', rgb: '168,230,207', serial: '0415'
+    },
+    {
       id: 'symbol', tier: 'normal',
       name: '並木道の綿毛',
       role: '普段の並木道、急に映えすぎ係',
@@ -738,6 +927,14 @@ input[type="range"]::-moz-range-thumb{
       aura: '#9cd8c8', rgb: '156,216,200', serial: '0529'
     },
     {
+      id: 'aobadai', tier: 'normal',
+      name: '青葉台の綿毛',
+      role: '青葉台公園の近くから来た係',
+      quote: '昼は公園、夜はあかりテラスが黄金ルート。',
+      headline: '緑のまち朝霞の、冬の楽しみかた。',
+      aura: '#97e3b6', rgb: '151,227,182', serial: '0508'
+    },
+    {
       id: 'patrol', tier: 'normal',
       name: 'パトロール綿毛',
       role: '朝霞の冬をパトロール中係',
@@ -746,13 +943,119 @@ input[type="range"]::-moz-range-thumb{
       aura: '#b6d0ff', rgb: '182,208,255', serial: '0110'
     },
     {
-      id: 'lighting', tier: 'normal',
-      name: '18時の綿毛',
-      role: '18時、全員で光らせる係',
-      quote: 'スイッチに指のせて、朝霞を海にする。',
-      headline: '今夜、朝霞に「綿毛の海」がうまれる。',
-      aura: '#ffd97d', rgb: '255,217,125', serial: '1800'
+      id: 'shiyakusho', tier: 'normal',
+      name: '市役所まえ綿毛',
+      role: 'いつもの市役所通りでうっとり係',
+      quote: '昼間とはぜんぜん違う表情にびっくり。',
+      headline: '見なれた街並みが、一夜限りの劇場に。',
+      aura: '#d1e1ff', rgb: '209,225,255', serial: '0111'
     },
+    {
+      id: 'ninjin', tier: 'normal',
+      name: '朝霞にんじん綿毛',
+      role: '朝霞の名産にんじんも推したい係',
+      quote: 'あたたかい冬ごはんに地元愛をひとさじ。',
+      headline: '朝霞のめぐみと冬のあかりに包まれて。',
+      aura: '#ffb07c', rgb: '255,176,124', serial: '0229'
+    },
+    {
+      id: 'ichou', tier: 'normal',
+      name: 'イチョウの綿毛',
+      role: '市の木イチョウみたいに黄色い係',
+      quote: 'ぽぽたんとおそろいの黄色でそろえてきた。',
+      headline: '朝霞のシンボルカラーが、冬に咲く。',
+      aura: '#ffe07d', rgb: '255,224,125', serial: '0660'
+    },
+    {
+      id: 'honcho', tier: 'normal',
+      name: '本町の綿毛',
+      role: '本町あたりから徒歩で参戦係',
+      quote: '歩いて来られる距離にこの祭りがある幸せ。',
+      headline: '本町からシンボルロードへ、光の散歩道。',
+      aura: '#f3d098', rgb: '243,208,152', serial: '0101'
+    },
+    {
+      id: 'nakacho', tier: 'normal',
+      name: '仲町の綿毛',
+      role: '仲町のご近所さんと乾杯ココア係',
+      quote: 'ご近所同士で「光ってるね」って笑いあう夜。',
+      headline: '知りあいに会えるのも、地元の楽しみ。',
+      aura: '#f5c2a8', rgb: '245,194,168', serial: '0102'
+    },
+    {
+      id: 'mizonuma', tier: 'normal',
+      name: '溝沼の綿毛',
+      role: '溝沼の坂をこえて遊びに来た係',
+      quote: '冬の夜風も、この景色を見たら吹きとんだ。',
+      headline: '坂のむこうから、ひかりを目指してきた。',
+      aura: '#a8d8ff', rgb: '168,216,255', serial: '0315'
+    },
+    {
+      id: 'negishidai', tier: 'normal',
+      name: '根岸台の綿毛',
+      role: '根岸台の坂をおりて合流係',
+      quote: '遠くから見ても並木道が明るくてすぐわかる。',
+      headline: '街のいろんな場所から、ひとつのあかりへ。',
+      aura: '#bce7d4', rgb: '188,231,212', serial: '0321'
+    },
+    {
+      id: 'hizaori', tier: 'normal',
+      name: '膝折の綿毛',
+      role: '地名の読み方がかっこいい係',
+      quote: '朝霞のディープな地元ネタ、語りたい。',
+      headline: '朝霞マニアも、思わずニヤリとする夜。',
+      aura: '#dfc7ff', rgb: '223,199,255', serial: '0411'
+    },
+    {
+      id: 'hamasaki', tier: 'normal',
+      name: '浜崎の綿毛',
+      role: '浜崎・三原エリアから駆けつけ係',
+      quote: '北朝霞側からも、みんなぞくぞく集合中！',
+      headline: '朝霞じゅうのファミリーが集まる夜。',
+      aura: '#ffd1b3', rgb: '255,209,179', serial: '0422'
+    },
+    {
+      id: 'asashigaoka', tier: 'normal',
+      name: '朝志ヶ丘の綿毛',
+      role: '朝志ヶ丘から冬を満喫しに来た係',
+      quote: '子どもも大人も、みんな笑顔で光ってる。',
+      headline: '世代をこえて楽しめる、朝霞の冬の一日。',
+      aura: '#b6ebdf', rgb: '182,235,223', serial: '0430'
+    },
+    {
+      id: 'miyado', tier: 'normal',
+      name: '宮戸の綿毛',
+      role: '宮戸・岡・内間木からも応援係',
+      quote: '朝霞の端から端まで、今夜はあたたかい。',
+      headline: '街全体がひとつになるクリスマスマーケット。',
+      aura: '#f2cc99', rgb: '242,204,153', serial: '0455'
+    },
+    {
+      id: 'sakaemachi', tier: 'normal',
+      name: '栄町の綿毛',
+      role: '栄町の緑といっしょに育った係',
+      quote: '冬の木立のライトアップ、最高に落ち着く。',
+      headline: '朝霞の豊かな木々が、夜にきらめく。',
+      aura: '#9ee0b8', rgb: '158,224,184', serial: '0468'
+    },
+    {
+      id: 'hakubutsukan', tier: 'normal',
+      name: '博物館めぐり綿毛',
+      role: '朝霞の歴史もイルミも楽しむ係',
+      quote: '昔の朝霞から今日の朝霞まで、まるごと好き。',
+      headline: '朝霞の新しい冬の思い出を、今日つくる。',
+      aura: '#d6c8a8', rgb: '214,200,168', serial: '0512'
+    },
+    {
+      id: 'akari-terrace', tier: 'normal',
+      name: 'あかりテラス綿毛',
+      role: '冬のあかりテラス完全制覇係',
+      quote: '今年のイルミ、過去いちばん好きかも。',
+      headline: '「冬のあかりテラス」で過ごす、特別な夜。',
+      aura: '#ffe29a', rgb: '255,226,154', serial: '1212'
+    },
+
+    /* === 綿毛カチューシャ・バーチャル試着（20種） === */
     {
       id: 'limited', tier: 'normal',
       name: '限定400個綿毛',
@@ -763,6 +1066,168 @@ input[type="range"]::-moz-range-thumb{
       headline: '400個限定のひかり、つけました。',
       aura: '#f3b6c6', rgb: '243,182,198', serial: '0300'
     },
+    {
+      id: 'switch-rendan', tier: 'normal',
+      name: 'スイッチ待機綿毛',
+      role: '点灯の瞬間までスイッチ握りしめ係',
+      virtualRole: '画面の中で一番光らせてみる係',
+      quote: 'ひと押しで点くから、カウントダウンも余裕！',
+      virtualQuote: 'バーチャルでも光りかたは本物そっくり。',
+      headline: 'スイッチひとつで、夜がかわる瞬間。',
+      aura: '#ffea9f', rgb: '255,234,159', serial: '1759'
+    },
+    {
+      id: 'fuwafuwa-boa', tier: 'normal',
+      name: 'もこもこボア綿毛',
+      role: 'ふわふわ生地のさわり心地に夢中係',
+      quote: '軽くてあったかくて、ずっとつけてられる。',
+      headline: '冬のコートにぴったりのふわふわ光。',
+      aura: '#f8dca0', rgb: '248,220,160', serial: '0301'
+    },
+    {
+      id: 'hagurenai', tier: 'normal',
+      name: '迷子にならない綿毛',
+      role: '人ごみでも頭が光ってすぐ見つかる係',
+      quote: '「あ、あの綿毛うちの子だ！」がすぐ分かる。',
+      headline: '暗くなっても安心、光の目じるし。',
+      aura: '#b2e6ff', rgb: '178,230,255', serial: '0308'
+    },
+    {
+      id: 'osoroi', tier: 'normal',
+      name: 'おそろい綿毛',
+      role: '友だち・家族と綿毛そろえてみた係',
+      quote: 'みんなで並んだら、可愛さ3倍になった。',
+      headline: '頭の上のひかりを、みんなでおそろいに。',
+      aura: '#ffc4d6', rgb: '255,196,214', serial: '0333'
+    },
+    {
+      id: '300yen-kami', tier: 'normal',
+      name: 'コスパ神の綿毛',
+      role: '300円でここまで楽しいのすごい係',
+      virtualRole: 'バーチャル試着で買う気まんまん係',
+      quote: 'おこづかいでも買える優しさが最高。',
+      virtualQuote: 'つけた感じが可愛すぎて、売り場へダッシュ。',
+      headline: 'みんなが気軽に参加できる冬のしるし。',
+      aura: '#ffe0a3', rgb: '255,224,163', serial: '0305'
+    },
+    {
+      id: 'knit-cap', tier: 'normal',
+      name: 'ニット帽と綿毛',
+      role: '冬コーデに綿毛あわせるの天才係',
+      quote: 'マフラーとふわふわボアの相性、100点。',
+      headline: '冬のおしゃれに、光のワンポイント。',
+      aura: '#f4c6b8', rgb: '244,198,184', serial: '0318'
+    },
+    {
+      id: 'yousei', tier: 'normal',
+      name: '綿毛の妖精（見習い）',
+      role: '歩いてるだけで綿毛の妖精になれる係',
+      quote: '頭の上でぽわっと光る感じがたまらない。',
+      headline: 'つけて歩けば、あなたも綿毛の妖精。',
+      aura: '#d9f2ff', rgb: '217,242,255', serial: '0344'
+    },
+    {
+      id: 'zenkou-soldout', tier: 'normal',
+      name: '完売リベンジ綿毛',
+      role: '前回買いそびれて今日は気合十分係',
+      virtualRole: '即完売でも画面でしっかり参加係',
+      quote: '前回の100個即完を見て、今日にかけた！',
+      virtualQuote: '買えなくても仲間入りできるの、神仕様。',
+      headline: '買えた人も、買えなかった人も、ひとつに。',
+      aura: '#ffbfcf', rgb: '255,191,207', serial: '0401'
+    },
+    {
+      id: 'virtual-master', tier: 'normal',
+      name: 'ぴったし装着綿毛',
+      role: '角度とサイズ調整が職人レベル係',
+      quote: 'まるで本当に頭につけてるみたいな自然さ。',
+      headline: 'スマホの中で、いつでも綿毛に変身。',
+      aura: '#a6e9dc', rgb: '166,233,220', serial: '0355'
+    },
+    {
+      id: 'ponpon-yure', tier: 'normal',
+      name: 'ぽよぽよ綿毛',
+      role: '歩くたびに頭の綿毛が揺れてかわいい係',
+      quote: '思わず動画も写真も撮りたくなる動き。',
+      headline: 'ふわりと揺れる光が、会場を彩る。',
+      aura: '#ffe6ae', rgb: '255,230,174', serial: '0362'
+    },
+    {
+      id: 'ito-art', tier: 'normal',
+      name: 'ぐるぐる糸の綿毛',
+      role: '綿毛ボールの繊細な光に見とれる係',
+      quote: '近づいて見ると、糸のすき間がすごく綺麗。',
+      headline: '手づくりのようなやさしい光のかたまり。',
+      aura: '#dce8ff', rgb: '220,232,255', serial: '0370'
+    },
+    {
+      id: 'lighting', tier: 'normal',
+      name: '18時の綿毛',
+      role: '18時、全員で光らせる係',
+      quote: 'スイッチに指のせて、朝霞を海にする。',
+      headline: '今夜、朝霞に「綿毛の海」がうまれる。',
+      aura: '#ffd97d', rgb: '255,217,125', serial: '1800'
+    },
+    {
+      id: 'dusk-wait', tier: 'normal',
+      name: '夕暮れ待機の綿毛',
+      role: '16時半から点灯タイムが待ちきれない係',
+      quote: '暗くなるにつれて、みんなの頭が光りだす！',
+      headline: '夕暮れから夜へ、いちばんドラマチックな時間。',
+      aura: '#f5b89a', rgb: '245,184,154', serial: '1630'
+    },
+    {
+      id: 'hitori-demo', tier: 'normal',
+      name: 'ひとりで勇者の綿毛',
+      role: 'ちょっと照れつつしっかり付けてる係',
+      virtualRole: 'ちょっと照れるから画面でのせてみた係',
+      quote: '周りもみんな光ってるから、ぜんぜん平気！',
+      virtualQuote: '画面の上なら、照れずに堂々と綿毛デビュー。',
+      headline: '勇気を出したぶんだけ、思い出が濃くなる。',
+      aura: '#c4d4ff', rgb: '196,212,255', serial: '0388'
+    },
+    {
+      id: 'kids-hero', tier: 'normal',
+      name: 'ちびっこ綿毛',
+      role: 'きょうの主役はまちがいなくキミ係',
+      quote: 'ぴょんぴょん跳ねるたびに綿毛がきらきら！',
+      headline: '子どもたちの笑顔が、一番まぶしいあかり。',
+      aura: '#ffe099', rgb: '255,224,153', serial: '0391'
+    },
+    {
+      id: 'papa-mama', tier: 'normal',
+      name: 'おとうさんおかあさん綿毛',
+      role: '子どもと一緒に本気でつけてみた係',
+      quote: '「パパもつけて！」って言われて、まんざらでもない。',
+      headline: '家族みんなで光れば、最高の冬写真。',
+      aura: '#f7cca8', rgb: '247,204,168', serial: '0395'
+    },
+    {
+      id: 'student-team', tier: 'normal',
+      name: '放課後・休日綿毛',
+      role: '友だちとテンション振りきれた係',
+      quote: 'これ絶対ストーリー上げよ！って即決した。',
+      headline: '仲間と笑いあう時間が、冬いちばんの宝物。',
+      aura: '#9ee8d8', rgb: '158,232,216', serial: '0397'
+    },
+    {
+      id: 'omiyage-fluff', tier: 'normal',
+      name: 'おみやげ綿毛',
+      role: '家までつけたまま帰りそうになる係',
+      quote: '朝霞の部屋に飾っても可愛いにきまってる。',
+      headline: '今日の光を、そのままおうちへ持ち帰ろう。',
+      aura: '#f0d8a8', rgb: '240,216,168', serial: '0398'
+    },
+    {
+      id: 'sea-drop', tier: 'normal',
+      name: 'ひとつの粒綿毛',
+      role: '綿毛の海をつくる大切なひとしずく係',
+      quote: 'わたしの光も、この綺麗な海の一部なんだな。',
+      headline: 'ひとりの光が、みんなの「海」になる夜。',
+      aura: '#e8d8ff', rgb: '232,216,255', serial: '0399'
+    },
+
+    /* === クリスマスマーケット体験・グルメ・雑貨・スタンプラリー（25種） === */
     {
       id: 'yuge', tier: 'normal',
       name: '湯気グルメ綿毛',
@@ -780,12 +1245,28 @@ input[type="range"]::-moz-range-thumb{
       aura: '#f7c5d3', rgb: '247,197,211', serial: '0325'
     },
     {
-      id: 'rally', tier: 'normal',
-      name: 'スタンプラリー綿毛',
-      role: 'QR見つける目がプロすぎる係',
-      quote: '8ヶ所めぐって、綿毛のあかり集め中！',
-      headline: 'シンボルロードを歩ききりました。',
-      aura: '#8ce0ba', rgb: '140,224,186', serial: '0805'
+      id: 'soup', tier: 'normal',
+      name: 'ほかほかスープ綿毛',
+      role: '両手でカップ包みこんで温まる係',
+      quote: '冷えた指先に、スープのぬくもりが天国。',
+      headline: '冬のごちそうで、おなかも心も満タン。',
+      aura: '#ffb98c', rgb: '255,185,140', serial: '0560'
+    },
+    {
+      id: 'churros', tier: 'normal',
+      name: 'やきがし綿毛',
+      role: 'チュロスと焼き菓子ぜんぶ狙う係',
+      quote: 'イルミ見ながら食べるおやつ、反則級においしい。',
+      headline: '甘い香りにさそわれて、マーケットめぐり。',
+      aura: '#f5cfa0', rgb: '245,207,160', serial: '0565'
+    },
+    {
+      id: 'kitchencar', tier: 'normal',
+      name: 'キッチンカー綿毛',
+      role: 'おいしそうな車ぜんぶチェック係',
+      quote: 'あっちもこっちも美味しそうで迷いすぎてる。',
+      headline: '並ぶ時間までたのしい、冬の屋台めぐり。',
+      aura: '#ffbe94', rgb: '255,190,148', serial: '0572'
     },
     {
       id: 'craft', tier: 'normal',
@@ -794,6 +1275,150 @@ input[type="range"]::-moz-range-thumb{
       quote: '世界にひとつのハンドメイド、見つけちゃった。',
       headline: 'とっておきの冬の宝物、みつけた。',
       aura: '#e7bfff', rgb: '231,191,255', serial: '0442'
+    },
+    {
+      id: 'ornament', tier: 'normal',
+      name: 'オーナメント綿毛',
+      role: 'ものづくり体験で真剣になりすぎ係',
+      quote: '集中して作ったら、想像以上に可愛くできた！',
+      headline: '自分の手でつくる、冬の思い出の品。',
+      aura: '#f2c2de', rgb: '242,194,222', serial: '0448'
+    },
+    {
+      id: 'treehouse', tier: 'normal',
+      name: 'ツリーハウス綿毛',
+      role: '木の上のあかりを見上げてうっとり係',
+      quote: '絵本の世界に迷いこんだみたいな景色。',
+      headline: '見上げるたびに、ちいさな驚きがある村。',
+      aura: '#9be0be', rgb: '155,224,190', serial: '0705'
+    },
+    {
+      id: 'ehon-theater', tier: 'normal',
+      name: '絵本シアター綿毛',
+      role: 'あたたかい物語にじーんとする係',
+      quote: '大人になっても、冬の絵本って心にしみる。',
+      headline: '光と物語に包まれる、やさしい夜の時間。',
+      aura: '#c9d6ff', rgb: '201,214,255', serial: '0712'
+    },
+    {
+      id: 'stage-music', tier: 'normal',
+      name: 'ステージ応援綿毛',
+      role: '音楽とダンスに拍手しつづける係',
+      quote: '生の音楽が聞こえてくると、街が生き生きする！',
+      headline: '冬の夜にひびく、うれしいステージの音。',
+      aura: '#b0c6ff', rgb: '176,198,255', serial: '0724'
+    },
+    {
+      id: 'rally', tier: 'normal',
+      name: 'スタンプラリー綿毛',
+      role: 'QR見つける目がプロすぎる係',
+      quote: '8ヶ所めぐって、綿毛のあかり集め中！',
+      headline: 'シンボルロードを歩ききりました。',
+      aura: '#8ce0ba', rgb: '140,224,186', serial: '0805'
+    },
+    {
+      id: 'rally-5', tier: 'normal',
+      name: '5つ達成の綿毛',
+      role: 'スタンプ5個ためて景品ゲット係',
+      quote: '画面に5つ光がそろった瞬間、ガッツポーズ！',
+      headline: '歩いてあつめた光が、形になった瞬間。',
+      aura: '#ffe082', rgb: '255,224,130', serial: '0850'
+    },
+    {
+      id: 'rally-all', tier: 'normal',
+      name: '8ヶ所コンプ綿毛',
+      role: 'どうせなら8ヶ所ぜんぶ回りたい係',
+      quote: 'コンプリート魂に火がついて、足が軽い。',
+      headline: '村のすみずみまで、ぜんぶ見つけた！',
+      aura: '#91ebd0', rgb: '145,235,208', serial: '0888'
+    },
+    {
+      id: 'camera-roll', tier: 'normal',
+      name: 'カメラロール綿毛',
+      role: '気づいたら写真100枚こえてた係',
+      quote: 'どこを撮ってもキラキラで、シャッター止まらない。',
+      headline: 'スマホの中まで、光の綿毛でいっぱい。',
+      aura: '#c4dcff', rgb: '196,220,255', serial: '0904'
+    },
+    {
+      id: 'battery-pinch', tier: 'normal',
+      name: '充電ピンチの綿毛',
+      role: '撮りすぎてスマホ残量と戦う係',
+      quote: 'モバイルバッテリー持ってきて大正解だった！',
+      headline: '充電1％になるまで楽しみつくす夜。',
+      aura: '#ffb3a7', rgb: '255,179,167', serial: '0015'
+    },
+    {
+      id: 'kairo', tier: 'normal',
+      name: 'カイロ両持ち綿毛',
+      role: 'ポケットのカイロ握りしめながら映え係',
+      quote: '防寒ガチ勢だから、何時間でもいられる。',
+      headline: 'ぬくぬく装備で楽しむ、12月の夜。',
+      aura: '#ffc99e', rgb: '255,201,158', serial: '0120'
+    },
+    {
+      id: 'muffler', tier: 'normal',
+      name: 'マフラーぐるぐる綿毛',
+      role: '鼻までマフラーうずめて光ってる係',
+      quote: '冬の夜のイルミネーション、やっぱり無敵。',
+      headline: '白い息とあかりが似合う、12月12日。',
+      aura: '#f5d0d8', rgb: '245,208,216', serial: '0126'
+    },
+    {
+      id: 'morning-10', tier: 'normal',
+      name: '開村10時組の綿毛',
+      role: '朝10時の開村からたっぷり満喫係',
+      quote: '昼のマーケットも夜のライトも、一日中楽しい。',
+      headline: '朝から夜まで、丸ごと朝霞で過ごす一日。',
+      aura: '#ffe5a3', rgb: '255,229,163', serial: '1001'
+    },
+    {
+      id: 'hiru-market', tier: 'normal',
+      name: 'ひるまの綿毛',
+      role: 'お昼の木漏れ日マーケット担当係',
+      quote: 'おひさまの下で食べる冬ランチも最高だった。',
+      headline: 'お昼から夕暮れへ、移りかわる冬の村。',
+      aura: '#f7d699', rgb: '247,214,153', serial: '1230'
+    },
+    {
+      id: 'free-entry', tier: 'normal',
+      name: '入場無料の綿毛',
+      role: '無料でこのクオリティにびっくり係',
+      quote: 'ふらっと入れてこの満足度、すごすぎない？',
+      headline: 'だれでもふらっと立ち寄れる、冬の贈り物。',
+      aura: '#b6f0d4', rgb: '182,240,212', serial: '0000'
+    },
+    {
+      id: 'story-post', tier: 'normal',
+      name: 'ストーリー職人綿毛',
+      role: 'いまからインスタに載せる気まんまん係',
+      quote: 'このパス可愛すぎて、誰かに見せたくなる！',
+      headline: '「わたしの綿毛、これだったよ」をシェア。',
+      aura: '#e8c2ff', rgb: '232,194,255', serial: '0916'
+    },
+    {
+      id: 'tomodachi-yobu', tier: 'normal',
+      name: '友だちよびだし綿毛',
+      role: '「いま朝霞すごいよ！」って連絡する係',
+      quote: 'まだ来てない友だち、今すぐ駅へ来てほしい。',
+      headline: 'いい景色は、誰かと分けあいたくなる。',
+      aura: '#b5dcff', rgb: '181,220,255', serial: '1830'
+    },
+    {
+      id: 'one-day-only', tier: 'normal',
+      name: '1日限りの綿毛',
+      role: '12月12日だけの奇跡を噛みしめ係',
+      quote: '今日しかない景色だと思うと、一秒が大事。',
+      headline: '一日だけ現れる、朝霞の冬の小さな村。',
+      aura: '#f5d2a4', rgb: '245,210,164', serial: '1212'
+    },
+    {
+      id: 'happy-bench', tier: 'normal',
+      name: 'くつろぎの綿毛',
+      role: 'ベンチでほっとしながら夜景ながめ係',
+      quote: 'あたたかいテーブルで話す時間、しあわせ。',
+      headline: '急がずに過ごせる、冬の居場所がここに。',
+      aura: '#d4e8c8', rgb: '212,232,200', serial: '1910'
     },
     {
       id: 'stay', tier: 'normal',
