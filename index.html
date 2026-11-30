@@ -9,15 +9,14 @@
 <meta name="theme-color" content="#06121d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="光の綿毛 村民パス｜ASAKA Christmas Market 2026">
-<meta property="og:description" content="今夜のあなたのあかりを占って、1日限りの公式パスをつくろう。">
+<meta property="og:description" content="なまえを入れて1タップ診断！今夜のあなただけの朝霞「光の綿毛 村民パス」をつくろう。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..600,100&family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* ------------------------------------------------------------
    光の綿毛 村民パス（VILLAGE PASS）
-   背景＝会場の「光の綿毛の海」＋手前＝箔押し＆すりガラス公式パス
-   全年齢向け・朝霞クリスマスマーケット公式企画連動＋バーチャル綿毛試着対応
+   全24種ランダム診断（うちレア3種）・名前のみ入力・バーチャル綿毛装着対応
 ------------------------------------------------------------ */
 :root{
   --night:#06121d;
@@ -25,8 +24,9 @@
   --night-3:#10293d;
   --gold:#caa55b;
   --gold-l:#ead7a2;
+  --gold-d:#8f6e30;
   --fluff:#fff8e6;
-  --line:rgba(234,215,162,.26);
+  --line:rgba(234,215,162,.24);
   --soft:rgba(255,248,230,.74);
   --aura:#f2d58f;
   --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
@@ -44,7 +44,7 @@ body{
     radial-gradient(60% 40% at 85% 18%,color-mix(in srgb,var(--aura) 14%,transparent),transparent 70%),
     linear-gradient(180deg,var(--night-2),var(--night) 52%);
   background-color:var(--night);
-  font-family:var(--gothic);font-size:1rem;line-height:1.85;letter-spacing:.03em;
+  font-family:var(--gothic);font-size:1rem;line-height:1.8;letter-spacing:.03em;
   -webkit-font-smoothing:antialiased;
   transition:background .6s ease;
 }
@@ -54,9 +54,9 @@ h1,h2,h3,p,figure,fieldset{margin:0}
 fieldset{padding:0;border:0;min-width:0}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--gold-l);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--gold-l);outline-offset:3px;border-radius:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{width:min(1100px,100% - 36px);margin-inline:auto}
+.wrap{width:min(1100px,100% - 32px);margin-inline:auto}
 
 /* ---------- 上の帯 ---------- */
 .top{
@@ -76,32 +76,29 @@ button{cursor:pointer}
 }
 
 /* ---------- 見出し ---------- */
-.intro{display:grid;gap:12px;padding:clamp(26px,5vw,52px) 0 clamp(22px,4vw,36px)}
+.intro{display:grid;gap:10px;padding:clamp(22px,4.5vw,44px) 0 clamp(20px,3.5vw,32px)}
 .intro__sub{
   font-family:var(--latin);font-variation-settings:"SOFT" 100;
-  color:var(--gold-l);letter-spacing:.14em;font-size:.86rem;text-transform:uppercase;
+  color:var(--gold-l);letter-spacing:.14em;font-size:.82rem;text-transform:uppercase;
 }
 .intro h1{
   font-family:var(--mincho);font-weight:500;
-  font-size:clamp(1.85rem,1.2rem + 3.2vw,3.1rem);
-  line-height:1.3;letter-spacing:.06em;text-wrap:balance;
+  font-size:clamp(1.85rem,1.2rem + 3.2vw,3rem);
+  line-height:1.28;letter-spacing:.06em;text-wrap:balance;
 }
 .intro h1 span{display:inline-block}
-.intro__lead{max-width:38em;color:var(--soft);font-size:clamp(.92rem,.88rem + .2vw,1rem)}
+.intro__lead{max-width:38em;color:var(--soft);font-size:clamp(.9rem,.86rem + .2vw,.98rem);line-height:1.75}
 
 /* ---------- メインレイアウト ---------- */
-.maker{display:grid;gap:28px;padding-bottom:clamp(48px,8vw,96px)}
+.maker{display:grid;gap:24px;padding-bottom:clamp(48px,8vw,96px)}
 .stage{position:relative;display:grid;justify-items:center;gap:10px}
-.stage__frame{
-  position:relative;display:grid;place-items:center;
-  width:100%;max-width:440px;
-}
+.stage__frame{position:relative;display:grid;place-items:center;width:100%;max-width:440px}
 .stage__canvas{
   display:block;width:auto;max-width:100%;max-height:66svh;
   border-radius:16px;background:#07131f;
   box-shadow:
     0 34px 80px -28px rgba(0,0,0,.92),
-    0 0 50px -18px color-mix(in srgb,var(--aura) 35%,transparent),
+    0 0 54px -16px color-mix(in srgb,var(--aura) 38%,transparent),
     0 0 0 1px var(--line);
   transition:box-shadow .5s ease;
 }
@@ -111,124 +108,262 @@ button{cursor:pointer}
 .stage__canvas.is-drag{cursor:grabbing}
 .stage__tag{
   padding:.26em 1em;border-radius:999px;
-  background:rgba(10,28,42,.82);
-  border:1px solid var(--line);font-size:.74rem;letter-spacing:.12em;color:var(--gold-l);
-  pointer-events:none;
+  background:rgba(10,28,42,.82);border:1px solid var(--line);
+  font-size:.72rem;letter-spacing:.12em;color:var(--gold-l);pointer-events:none;
 }
 .stage__tag[hidden]{display:none}
-.stage__hint{font-size:.8rem;line-height:1.65;color:var(--soft);text-align:center;text-wrap:balance}
+.stage__hint{font-size:.78rem;line-height:1.6;color:var(--soft);text-align:center;text-wrap:balance}
 
 /* ---------- 操作パネル ---------- */
-.panel{display:grid;gap:22px;align-content:start}
+.panel{display:grid;gap:18px;align-content:start}
 .card-box{
-  display:grid;gap:14px;padding:18px;border-radius:16px;
-  background:rgba(10,28,42,.56);border:1px solid rgba(234,215,162,.18);
-  backdrop-filter:blur(8px);
+  display:grid;gap:14px;padding:18px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(14,36,54,.68),rgba(8,22,36,.74));
+  border:1px solid rgba(234,215,162,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 40px -28px rgba(0,0,0,.75);
+  backdrop-filter:blur(10px);
 }
 .step__h{
-  display:flex;align-items:baseline;gap:.65em;
-  font-family:var(--mincho);font-weight:500;font-size:1.08rem;letter-spacing:.08em;
+  display:flex;align-items:baseline;gap:.6em;
+  font-family:var(--mincho);font-weight:500;font-size:1.06rem;letter-spacing:.08em;
 }
 .step__h b{
   font-family:var(--latin);font-variation-settings:"SOFT" 100;font-weight:300;
-  font-size:1.55rem;line-height:1;color:var(--gold-l);
+  font-size:1.5rem;line-height:1;color:var(--gold-l);
 }
-.step__note{font-size:.8rem;line-height:1.7;color:var(--soft)}
-.row{display:flex;flex-wrap:wrap;gap:9px}
-
-/* ボタン */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:.55em;
-  min-height:48px;padding:.65em 1.35em;border-radius:999px;
-  font-weight:700;font-size:.9rem;letter-spacing:.06em;text-decoration:none;text-wrap:balance;
-  border:1px solid currentColor;background:transparent;
-  transition:background .3s ease,color .3s ease,transform .3s var(--ease),box-shadow .3s ease,border-color .3s ease;
-}
-.btn--sm{min-height:38px;padding:.4em 1em;font-size:.8rem}
-.btn--gold{background:var(--gold);border-color:var(--gold);color:var(--night)}
-.btn--gold:hover{
-  background:var(--gold-l);border-color:var(--gold-l);
-  box-shadow:0 0 0 5px rgba(234,215,162,.15),0 10px 30px rgba(234,215,162,.25);
-  transform:translateY(-1px);
-}
-.btn--aura{
-  width:100%;font-size:clamp(.82rem,3.4vw,.9rem);white-space:nowrap;
-  background:linear-gradient(135deg,color-mix(in srgb,var(--aura) 26%,var(--night-3)),rgba(234,215,162,.14));
-  border-color:color-mix(in srgb,var(--aura) 75%,var(--gold-l));
-  color:var(--fluff);
-}
-.btn--aura:hover{
-  background:linear-gradient(135deg,color-mix(in srgb,var(--aura) 38%,var(--night-3)),rgba(234,215,162,.26));
-  box-shadow:0 0 26px color-mix(in srgb,var(--aura) 28%,transparent);
-  transform:translateY(-1px);
-}
-.btn--aura.is-spin{transform:scale(.98)}
-.btn--line{border-color:rgba(234,215,162,.48)}
-.btn--line:hover{background:var(--fluff);color:var(--night);border-color:var(--fluff)}
-.btn:disabled{border-color:var(--line);background:transparent;color:rgba(255,248,230,.4);cursor:not-allowed;box-shadow:none;transform:none}
-.btn[hidden]{display:none}
-
-.pick{position:relative;flex:1 1 160px}
-.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:1rem}
-.pick:focus-within{outline:2px solid var(--gold-l);outline-offset:3px}
-
-/* チップ選択 */
+.step__note{font-size:.78rem;line-height:1.65;color:var(--soft)}
 .kinds{display:grid;gap:8px}
-.kinds__label{font-size:.76rem;letter-spacing:.12em;color:var(--gold-l)}
-.chip{position:relative;display:inline-flex}
-.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.chip span{
-  display:inline-flex;align-items:center;gap:.48em;
-  min-height:42px;padding:.35em 1em;border-radius:999px;
-  border:1px solid var(--line);background:rgba(6,18,29,.45);
-  font-size:.86rem;font-weight:500;letter-spacing:.04em;
-  transition:background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease;
+.kinds__label{font-size:.75rem;letter-spacing:.12em;color:var(--gold-l);font-weight:500}
+
+/* ---------- プレミアムアクションボタン（写真選択・確定） ---------- */
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.action-card{
+  position:relative;display:flex;align-items:center;gap:10px;
+  min-height:66px;padding:11px 11px;border-radius:14px;
+  border:1px solid rgba(234,215,162,.28);
+  background:linear-gradient(180deg,rgba(255,248,230,.09),rgba(255,248,230,.03));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 22px -14px rgba(0,0,0,.7);
+  cursor:pointer;overflow:hidden;
+  transition:transform .2s var(--ease),border-color .25s ease,box-shadow .25s ease,background .25s ease;
 }
-.chip i{width:9px;height:9px;border-radius:50%;background:var(--dot,var(--gold-l));box-shadow:0 0 8px var(--dot,var(--gold-l))}
-.chip input:checked+span{
-  background:var(--fluff);border-color:var(--fluff);color:var(--night);font-weight:700;
-  box-shadow:0 4px 16px rgba(255,248,230,.18);
+.action-card--gold{
+  border-color:rgba(234,215,162,.58);
+  background:linear-gradient(145deg,#edd89f 0%,#caa55b 58%,#b38b3e 100%);
+  color:var(--night);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 12px 26px -12px rgba(202,165,91,.55);
 }
-.chip input:focus-visible+span{outline:2px solid var(--gold-l);outline-offset:3px}
+.action-card:hover{transform:translateY(-1px);border-color:var(--gold-l)}
+.action-card:active{transform:scale(.975)}
+.action-card input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:1rem}
+.action-card:focus-within{outline:2px solid var(--gold-l);outline-offset:3px}
+.action-card__ico{
+  flex:none;width:32px;height:32px;border-radius:9px;
+  display:grid;place-items:center;
+  background:rgba(6,18,29,.22);border:1px solid rgba(255,255,255,.16);
+}
+.action-card--gold .action-card__ico{background:rgba(6,18,29,.12);border-color:rgba(6,18,29,.15)}
+.action-card__ico svg{width:17px;height:17px}
+.action-card__txt{display:grid;gap:2px;min-width:0}
+.action-card__txt strong{font-size:clamp(.78rem,3.1vw,.86rem);font-weight:700;letter-spacing:.02em;line-height:1.2;white-space:nowrap}
+.action-card__txt small{font-size:.68rem;opacity:.78;line-height:1.2;white-space:nowrap}
+
+/* ---------- 本物 vs バーチャル 選択カード ---------- */
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode-card{position:relative;display:block;cursor:pointer}
+.mode-card input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.mode-card__body{
+  position:relative;display:grid;gap:6px;height:100%;
+  padding:12px 13px;border-radius:14px;
+  border:1px solid rgba(234,215,162,.22);
+  background:rgba(6,18,29,.52);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  transition:border-color .25s ease,background .25s ease,box-shadow .25s ease,transform .2s var(--ease);
+}
+.mode-card__top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mode-card__ico{
+  width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+  background:rgba(234,215,162,.1);color:var(--gold-l);
+}
+.mode-card__ico svg{width:17px;height:17px}
+.mode-card__chk{
+  width:18px;height:18px;border-radius:50%;
+  border:1.5px solid rgba(234,215,162,.38);
+  display:grid;place-items:center;transition:all .2s ease;
+}
+.mode-card__chk::after{
+  content:"";width:8px;height:8px;border-radius:50%;background:var(--night);
+  transform:scale(0);transition:transform .2s var(--ease);
+}
+.mode-card__title{font-size:.84rem;font-weight:700;line-height:1.3;color:var(--fluff)}
+.mode-card__sub{font-size:.7rem;line-height:1.35;color:var(--soft)}
+.mode-card input:checked + .mode-card__body{
+  border-color:var(--gold-l);
+  background:linear-gradient(155deg,rgba(234,215,162,.18),rgba(16,41,61,.85));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 24px -14px rgba(234,215,162,.45);
+}
+.mode-card input:checked + .mode-card__body .mode-card__ico{background:var(--gold-l);color:var(--night)}
+.mode-card input:checked + .mode-card__body .mode-card__chk{background:var(--gold-l);border-color:var(--gold-l)}
+.mode-card input:checked + .mode-card__body .mode-card__chk::after{transform:scale(1)}
+.mode-card:active .mode-card__body{transform:scale(.98)}
+.mode-card input:focus-visible + .mode-card__body{outline:2px solid var(--gold-l);outline-offset:3px}
+
+/* ---------- プレミアムCTAボタン（診断＆書き出し） ---------- */
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+  min-height:52px;padding:.7em 1.35em;border-radius:14px;
+  font-weight:700;font-size:.92rem;letter-spacing:.05em;text-decoration:none;
+  border:1px solid transparent;background:transparent;overflow:hidden;
+  transition:transform .2s var(--ease),box-shadow .28s ease,background .28s ease,border-color .28s ease;
+}
+.btn svg{width:19px;height:19px;flex:none}
+.btn:active{transform:scale(.98)}
+.btn[hidden]{display:none}
+.btn--sm{min-height:36px;padding:.35em .9em;border-radius:10px;font-size:.78rem}
+
+/* 診断ガチャ主役ボタン */
+.btn--gacha{
+  width:100%;min-height:60px;padding:.75em 1.2em;border-radius:16px;
+  font-size:clamp(.88rem,3.4vw,.98rem);white-space:nowrap;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--aura) 32%,#102a40),#0b1f31 55%,color-mix(in srgb,var(--gold) 28%,#0f273c));
+  border-color:color-mix(in srgb,var(--aura) 82%,var(--gold-l));
+  color:var(--fluff);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.32),
+    inset 0 -2px 0 rgba(0,0,0,.28),
+    0 14px 32px -12px color-mix(in srgb,var(--aura) 55%,transparent);
+}
+.btn--gacha::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.22) 50%,transparent 75%);
+  transform:translateX(-110%);transition:transform .7s ease;
+}
+.btn--gacha:hover::before{transform:translateX(110%)}
+.btn--gacha:hover{
+  transform:translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.42),
+    0 18px 36px -10px color-mix(in srgb,var(--aura) 65%,transparent);
+}
+.btn--gacha.is-spin svg{animation:spin .45s var(--ease)}
+@keyframes spin{to{transform:rotate(180deg) scale(1.15)}}
+
+/* ゴールド確定ボタン */
+.btn--gold{
+  width:100%;min-height:56px;border-radius:16px;
+  background:linear-gradient(145deg,#f1dc9f 0%,#caa55b 56%,#ad8438 100%);
+  border-color:rgba(255,248,230,.55);color:var(--night);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.62),0 14px 30px -12px rgba(202,165,91,.62);
+}
+.btn--gold:hover{
+  transform:translateY(-1px);
+  background:linear-gradient(145deg,#f7e5b2 0%,#d7b268 56%,#bc9244 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 18px 36px -10px rgba(234,215,162,.62);
+}
+.btn--line{
+  border-color:rgba(234,215,162,.42);
+  background:rgba(255,248,230,.05);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.btn--line:hover{background:var(--fluff);color:var(--night);border-color:var(--fluff)}
+
+/* 診断結果プレビュー帯 */
+.draw-res{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 14px;border-radius:12px;
+  background:rgba(6,18,29,.68);border:1px solid color-mix(in srgb,var(--aura) 42%,var(--line));
+}
+.draw-res__main{display:grid;gap:2px;min-width:0}
+.draw-res__type{font-size:.76rem;color:var(--aura);font-weight:700;letter-spacing:.06em;display:flex;align-items:center;gap:6px}
+.draw-res__role{font-size:.88rem;font-weight:700;color:var(--fluff);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.draw-res__rare{
+  flex:none;padding:.2em .6em;border-radius:999px;font-size:.66rem;font-weight:700;letter-spacing:.08em;
+  background:linear-gradient(135deg,#f5df9c,#caa55b);color:var(--night);
+  box-shadow:0 0 14px rgba(242,213,143,.45);
+}
+.draw-res__rare[hidden]{display:none}
+.draw-res__count{flex:none;font-size:.7rem;color:var(--soft);white-space:nowrap}
+
+/* セグメントコントロール（サイズ・ドラッグ対象） */
+.seg{
+  display:grid;grid-template-columns:1fr 1fr;gap:4px;
+  padding:4px;border-radius:14px;
+  background:rgba(4,12,20,.78);border:1px solid rgba(234,215,162,.2);
+}
+.seg__item{position:relative;display:block;cursor:pointer}
+.seg__item input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg__item span{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  min-height:40px;padding:6px 10px;border-radius:10px;
+  font-size:.82rem;font-weight:500;color:var(--soft);white-space:nowrap;
+  transition:all .22s ease;
+}
+.seg__item svg{width:15px;height:15px;flex:none}
+.seg__item input:checked + span{
+  background:linear-gradient(180deg,#fff9ea,#efe2c4);color:var(--night);font-weight:700;
+  box-shadow:0 4px 12px rgba(0,0,0,.35);
+}
+.seg__item input:focus-visible + span{outline:2px solid var(--gold-l);outline-offset:2px}
 
 /* バーチャルカチューシャ調整ボックス */
 .hb-box{
-  display:grid;gap:12px;padding:14px;border-radius:12px;
-  background:rgba(6,18,29,.55);
-  border:1px solid color-mix(in srgb,var(--aura) 42%,var(--line));
+  display:grid;gap:12px;padding:14px;border-radius:14px;
+  background:rgba(6,18,29,.58);
+  border:1px solid color-mix(in srgb,var(--aura) 44%,var(--line));
 }
 .hb-box[hidden]{display:none}
 .hb-box__head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .hb-box__ttl{font-size:.82rem;font-weight:700;color:var(--gold-l);letter-spacing:.06em}
 
-/* スライダーと入力欄 */
-.zoom{display:grid;gap:4px}
+/* カスタムスライダー */
+.zoom{display:grid;gap:6px}
 .zoom label{
   display:flex;justify-content:space-between;align-items:baseline;
-  font-size:.76rem;letter-spacing:.12em;color:var(--soft);
+  font-size:.76rem;letter-spacing:.1em;color:var(--soft);
 }
-.zoom input{width:100%;min-height:36px;accent-color:var(--gold);font-size:1rem}
+.zoom label span{color:var(--gold-l);font-variant-numeric:tabular-nums;font-weight:700}
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer;margin:0;
+}
+input[type="range"]::-webkit-slider-runnable-track{
+  height:6px;border-radius:999px;
+  background:rgba(234,215,162,.2);border:1px solid rgba(234,215,162,.22);
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:-9px;
+  border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8e6,#caa55b);
+  border:2px solid #06121d;box-shadow:0 0 0 2px rgba(234,215,162,.65),0 4px 10px rgba(0,0,0,.6);
+}
+input[type="range"]::-moz-range-track{
+  height:6px;border-radius:999px;background:rgba(234,215,162,.2);border:1px solid rgba(234,215,162,.22);
+}
+input[type="range"]::-moz-range-thumb{
+  width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff8e6,#caa55b);
+  border:2px solid #06121d;box-shadow:0 0 0 2px rgba(234,215,162,.65);
+}
 
-.fields{display:grid;gap:11px}
-.field{display:grid;gap:5px}
+/* 名前入力欄 */
+.field{display:grid;gap:6px}
 .field label{
   display:flex;justify-content:space-between;align-items:baseline;
-  font-size:.78rem;letter-spacing:.1em;color:var(--gold-l);
+  font-size:.78rem;letter-spacing:.1em;color:var(--gold-l);font-weight:500;
 }
-.field label span{color:var(--soft);font-size:.72rem;letter-spacing:.04em}
+.field label span{color:var(--soft);font-size:.72rem;letter-spacing:.04em;font-weight:400}
 .field input[type="text"]{
-  width:100%;min-height:44px;padding:.5em .9em;border-radius:10px;
-  border:1px solid rgba(234,215,162,.28);background:rgba(6,18,29,.72);
-  color:var(--fluff);font-size:.95rem;
-  transition:border-color .25s ease,background .25s ease;
+  width:100%;min-height:48px;padding:.55em 1em;border-radius:12px;
+  border:1px solid rgba(234,215,162,.3);background:rgba(4,12,20,.78);
+  color:var(--fluff);font-size:1rem;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.35);
+  transition:border-color .25s ease,background .25s ease,box-shadow .25s ease;
 }
 .field input[type="text"]::placeholder{color:rgba(255,248,230,.36)}
-.field input[type="text"]:focus{outline:none;border-color:var(--gold-l);background:rgba(6,18,29,.92)}
+.field input[type="text"]:focus{
+  outline:none;border-color:var(--gold-l);background:rgba(4,12,20,.95);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.35),0 0 0 3px rgba(234,215,162,.14);
+}
 
 /* 折りたたみ（背景切替） */
-.sub-toggle{
-  border-top:1px solid rgba(234,215,162,.16);padding-top:10px;
-}
+.sub-toggle{border-top:1px solid rgba(234,215,162,.16);padding-top:10px}
 .sub-toggle summary{
   font-size:.8rem;color:var(--gold-l);cursor:pointer;list-style:none;
   display:flex;align-items:center;justify-content:space-between;min-height:36px;
@@ -237,17 +372,20 @@ button{cursor:pointer}
 .sub-toggle summary::after{content:"＋";font-size:.9rem}
 .sub-toggle[open] summary::after{content:"－"}
 .sub-toggle__body{display:grid;gap:10px;padding-top:10px}
+.seg--3{grid-template-columns:repeat(3,1fr)}
+.seg--3 .seg__item span{font-size:.76rem;padding:6px 6px}
 
 /* できあがり */
 .done{
-  display:grid;gap:16px;padding:22px 18px;border-radius:16px;
+  display:grid;gap:16px;padding:22px 18px;border-radius:18px;
   border:1px solid color-mix(in srgb,var(--aura) 55%,var(--line));
-  background:rgba(10,28,42,.82);
+  background:rgba(10,28,42,.86);
+  box-shadow:0 20px 50px -24px rgba(0,0,0,.85);
 }
 .done[hidden]{display:none}
 .done__h{font-family:var(--mincho);font-weight:500;font-size:1.2rem;letter-spacing:.08em}
 .done__img{width:min(100%,320px);margin-inline:auto;border-radius:12px;box-shadow:0 20px 50px -22px rgba(0,0,0,.92)}
-.done .row{justify-content:center}
+.done__actions{display:grid;gap:10px}
 .done .step__note{text-align:center;text-wrap:balance}
 
 .foot{
@@ -262,7 +400,7 @@ button{cursor:pointer}
   .stage__frame{max-width:480px}
   .stage__canvas{max-height:80svh}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -276,7 +414,7 @@ button{cursor:pointer}
     <div class="intro">
       <p class="intro__sub">Official Village Pass Maker</p>
       <h1><span>光の綿毛</span> <span>村民パス</span></h1>
-      <p class="intro__lead">光るふわふわ綿毛カチューシャ（300円・400個限定）をつけた写真で、1日限りの公式パスができます。買う前のおためしや完売のときは「バーチャル綿毛をつける」で楽しめます。</p>
+      <p class="intro__lead">光るふわふわ綿毛カチューシャ（300円・400個限定）をつけた写真でつくる1日限りの公式パス。買う前や売り切れのときも「バーチャル綿毛」をのせて参加できます。</p>
     </div>
 
     <div class="maker">
@@ -290,21 +428,58 @@ button{cursor:pointer}
 
       <div class="panel">
         <section class="card-box" aria-labelledby="s1">
-          <h2 class="step__h" id="s1"><b>1</b>写真とカチューシャをえらぶ</h2>
-          <div class="row">
-            <label class="btn btn--gold pick">カメラで撮る<input type="file" id="shoot" accept="image/*" capture="user"></label>
-            <label class="btn btn--line pick">アルバムからえらぶ<input type="file" id="album" accept="image/*"></label>
+          <h2 class="step__h" id="s1"><b>1</b>写真とカチューシャ</h2>
+          <div class="action-grid">
+            <label class="action-card action-card--gold">
+              <span class="action-card__ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </span>
+              <span class="action-card__txt"><strong>カメラで撮る</strong><small>自撮りする</small></span>
+              <input type="file" id="shoot" accept="image/*" capture="user">
+            </label>
+            <label class="action-card">
+              <span class="action-card__ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              </span>
+              <span class="action-card__txt"><strong>アルバムから</strong><small>保存写真から</small></span>
+              <input type="file" id="album" accept="image/*">
+            </label>
           </div>
+
           <div class="zoom" id="zoomBox">
-            <label for="zoom">写真の大きさ</label>
+            <label for="zoom">写真の大きさ <span id="zoomVal">100%</span></label>
             <input type="range" id="zoom" min="1" max="3" step="0.01" value="1">
           </div>
 
           <fieldset class="kinds">
             <legend class="kinds__label">綿毛カチューシャ</legend>
-            <div class="row">
-              <label class="chip"><input type="radio" name="hbMode" value="real" checked><span>本物をつけている</span></label>
-              <label class="chip"><input type="radio" name="hbMode" value="virtual"><span>バーチャル綿毛をつける（試着・完売時）</span></label>
+            <div class="mode-grid">
+              <label class="mode-card">
+                <input type="radio" name="hbMode" value="real" checked>
+                <span class="mode-card__body">
+                  <span class="mode-card__top">
+                    <span class="mode-card__ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M5 19a7 7 0 0 1 14 0"/></svg>
+                    </span>
+                    <span class="mode-card__chk" aria-hidden="true"></span>
+                  </span>
+                  <span class="mode-card__title">本物をつけている</span>
+                  <span class="mode-card__sub">実物のカチューシャで</span>
+                </span>
+              </label>
+              <label class="mode-card">
+                <input type="radio" name="hbMode" value="virtual">
+                <span class="mode-card__body">
+                  <span class="mode-card__top">
+                    <span class="mode-card__ico" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                    </span>
+                    <span class="mode-card__chk" aria-hidden="true"></span>
+                  </span>
+                  <span class="mode-card__title">バーチャル綿毛</span>
+                  <span class="mode-card__sub">画面で頭にのせる</span>
+                </span>
+              </label>
             </div>
           </fieldset>
 
@@ -314,15 +489,15 @@ button{cursor:pointer}
               <button class="btn btn--line btn--sm" id="hbReset" type="button">位置をもどす</button>
             </div>
             <fieldset class="kinds">
-              <legend class="kinds__label">画面をなぞって動かすもの</legend>
-              <div class="row">
-                <label class="chip"><input type="radio" name="dragTarget" value="headband" checked><span>カチューシャを動かす</span></label>
-                <label class="chip"><input type="radio" name="dragTarget" value="photo"><span>写真を動かす</span></label>
+              <legend class="kinds__label">なぞって動かすもの</legend>
+              <div class="seg">
+                <label class="seg__item"><input type="radio" name="dragTarget" value="headband" checked><span>カチューシャ</span></label>
+                <label class="seg__item"><input type="radio" name="dragTarget" value="photo"><span>写真</span></label>
               </div>
             </fieldset>
             <div class="zoom">
-              <label for="hbSize">カチューシャの大きさ <span id="hbSizeVal">56%</span></label>
-              <input type="range" id="hbSize" min="0.28" max="1.25" step="0.01" value="0.56">
+              <label for="hbSize">カチューシャの大きさ <span id="hbSizeVal">46%</span></label>
+              <input type="range" id="hbSize" min="0.24" max="1.15" step="0.01" value="0.46">
             </div>
             <div class="zoom">
               <label for="hbRot">かたむき <span id="hbRotVal">0°</span></label>
@@ -333,63 +508,86 @@ button{cursor:pointer}
           <details class="sub-toggle">
             <summary>背景の会場風景をかえる（いまは「綿毛の海」）</summary>
             <div class="sub-toggle__body">
-              <div class="row">
-                <label class="chip"><input type="radio" name="bg" value="sea" checked><span>綿毛の海</span></label>
-                <label class="chip"><input type="radio" name="bg" value="road"><span>光の並木道</span></label>
-                <label class="chip"><input type="radio" name="bg" value="custom" id="bgCustomRadio"><span>自分の写真</span></label>
+              <div class="seg seg--3">
+                <label class="seg__item"><input type="radio" name="bg" value="sea" checked><span>綿毛の海</span></label>
+                <label class="seg__item"><input type="radio" name="bg" value="road"><span>並木道</span></label>
+                <label class="seg__item"><input type="radio" name="bg" value="custom" id="bgCustomRadio"><span>自分の写真</span></label>
               </div>
-              <label class="btn btn--line pick" id="bgPickWrap">背景用の写真を選ぶ<input type="file" id="bgFile" accept="image/*"></label>
+              <label class="action-card" id="bgPickWrap">
+                <span class="action-card__ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg>
+                </span>
+                <span class="action-card__txt"><strong>背景用の写真を選ぶ</strong><small>会場で撮った風景など</small></span>
+                <input type="file" id="bgFile" accept="image/*">
+              </label>
             </div>
           </details>
           <p class="step__note">写真はお使いのスマホの中だけで仕上げます。どこにも送られません。</p>
         </section>
 
         <section class="card-box" aria-labelledby="s2">
-          <h2 class="step__h" id="s2"><b>2</b>今夜のあかりを占う</h2>
-          <button class="btn btn--aura" id="gacha" type="button">✦ 今夜のあかりを占う（1タップ診断）</button>
-          <fieldset class="kinds">
-            <legend class="kinds__label">朝霞の8つのあかりタイプ</legend>
-            <div class="row" id="typeChips"></div>
-          </fieldset>
+          <h2 class="step__h" id="s2"><b>2</b>なまえを入れて占う</h2>
+          <div class="field">
+            <label for="inName">なまえ <span>空欄でもOK・係とひと言は自動</span></label>
+            <input type="text" id="inName" maxlength="14" value="ゆい" placeholder="例：ゆい">
+          </div>
+
+          <button class="btn btn--gacha" id="gacha" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4L12 2z"/><path d="M19 16l1 2.2L22 19l-2 .8L19 22l-1-2.2L16 19l2-.8L19 16z"/></svg>
+            <span>今夜のあかりを診断する</span>
+          </button>
+
+          <div class="draw-res" aria-live="polite">
+            <div class="draw-res__main">
+              <span class="draw-res__type" id="resType">✦ 準急の綿毛</span>
+              <span class="draw-res__role" id="resRole">急行は通過するけど光る係</span>
+            </div>
+            <span class="draw-res__rare" id="resRare" hidden>★★★ RARE</span>
+            <span class="draw-res__count" id="resCount">全24種</span>
+          </div>
+
           <fieldset class="kinds">
             <legend class="kinds__label">サイズのかたち</legend>
-            <div class="row">
-              <label class="chip"><input type="radio" name="shape" value="story" checked><span>ストーリーズ（9:16）</span></label>
-              <label class="chip"><input type="radio" name="shape" value="post"><span>投稿（4:5）</span></label>
+            <div class="seg">
+              <label class="seg__item">
+                <input type="radio" name="shape" value="story" checked>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/></svg>
+                  ストーリーズ
+                </span>
+              </label>
+              <label class="seg__item">
+                <input type="radio" name="shape" value="post">
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/></svg>
+                  投稿（4:5）
+                </span>
+              </label>
             </div>
           </fieldset>
         </section>
 
         <section class="card-box" aria-labelledby="s3">
-          <h2 class="step__h" id="s3"><b>3</b>パスの文字をととのえる</h2>
-          <div class="fields">
-            <div class="field">
-              <label for="inName">なまえ <span>空欄でもOK</span></label>
-              <input type="text" id="inName" maxlength="14" value="ゆい" placeholder="例：ゆい">
-            </div>
-            <div class="field">
-              <label for="inRole">村のかかり <span>診断で自動入力</span></label>
-              <input type="text" id="inRole" maxlength="20" value="急行は通過するけど光る係" placeholder="例：急行は通過するけど光る係">
-            </div>
-            <div class="field">
-              <label for="inQuote">ひとこと <span>空欄でもOK</span></label>
-              <input type="text" id="inQuote" maxlength="28" value="朝霞駅、今夜は準急で降りて正解だった。" placeholder="例：朝霞駅、今夜は準急で降りて正解だった。">
-            </div>
-          </div>
-        </section>
-
-        <section class="card-box" aria-labelledby="s4">
-          <h2 class="step__h" id="s4"><b>4</b>保存・共有する</h2>
-          <button class="btn btn--gold" id="make" type="button">このパスを書き出す</button>
-          <p class="step__note" id="makeNote">見本写真のままでもお試し書き出しできます。できあがりはそのまま保存・共有できます。</p>
+          <h2 class="step__h" id="s3"><b>3</b>保存・共有する</h2>
+          <button class="btn btn--gold" id="make" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>この村民パスをつくる</span>
+          </button>
+          <p class="step__note" id="makeNote">見本写真のままでもお試し作成できます。できあがりはそのまま保存・共有できます。</p>
         </section>
 
         <section class="done" id="done" aria-labelledby="doneH" hidden tabindex="-1">
           <h2 class="done__h" id="doneH">村民パスができました。</h2>
           <img class="done__img" id="doneImg" alt="できあがった光の綿毛 村民パスの画像">
-          <div class="row">
-            <button class="btn btn--gold" id="share" type="button" hidden>共有する</button>
-            <a class="btn btn--line" id="save" download="asaka-village-pass.png">画像を保存する</a>
+          <div class="done__actions">
+            <button class="btn btn--gold" id="share" type="button" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <span>ストーリーや友だちに共有する</span>
+            </button>
+            <a class="btn btn--line" id="save" download="asaka-village-pass.png">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>画像を保存する</span>
+            </a>
           </div>
           <p class="step__note">うまく保存できないときは、上の画像を長押しして保存してください。Instagramに載せるときは @asaka.cmkt と #光の綿毛ヴィレッジ をつけてもらえるとうれしいです。</p>
         </section>
@@ -407,88 +605,203 @@ button{cursor:pointer}
 (() => {
   'use strict';
 
+  /* 全24種（レア3種＋朝霞あるある＆クリスマスマーケット21種・すべて全年齢OK） */
   const TYPES = [
     {
-      id: 'junkyu',
+      id: 'gold', tier: 'rare',
+      name: '黄金の綿毛',
+      role: '朝霞の村長代理（今夜だけ）係',
+      quote: '18時の合図、心の中で任せて。',
+      headline: '今夜、朝霞の村をまとめました。',
+      aura: '#ffe08a', rgb: '255,224,138', serial: '0001'
+    },
+    {
+      id: 'legend-popo', tier: 'rare',
+      name: '伝説のぽぽたん綿毛',
+      role: 'ぽぽたん本人かもしれない係',
+      quote: '頭が光ってるし、ほぼ公式キャラ。',
+      headline: '今夜、朝霞の妖精になりました。',
+      aura: '#ffd36e', rgb: '255,211,110', serial: '0777'
+    },
+    {
+      id: 'miracle-400', tier: 'rare',
+      name: '奇跡の400分の1綿毛',
+      role: '限定400個、引き当てた伝説係',
+      virtualRole: '売り切れを画面で突破した伝説係',
+      quote: '300円の光る綿毛、今年いちばんの買い物。',
+      virtualQuote: '買えなくても一番まぶしく光ってる。',
+      headline: '400個限定の奇跡、いただきました。',
+      aura: '#ffb7ce', rgb: '255,183,206', serial: '0400'
+    },
+    {
+      id: 'junkyu', tier: 'normal',
       name: '準急の綿毛',
       role: '急行は通過するけど光る係',
       quote: '朝霞駅、今夜は準急で降りて正解だった。',
       headline: '今夜、朝霞駅が一番あかるい。',
-      aura: '#f2d58f',
-      rgb: '242,213,143',
-      serial: '0124'
+      aura: '#f2d58f', rgb: '242,213,143', serial: '0124'
     },
     {
-      id: 'saikasai',
-      name: '彩夏祭の綿毛',
-      role: '夏は彩夏祭・冬はここ係',
-      quote: '花火のつぎは、頭の綿毛が光る番。',
-      headline: '朝霞の冬にも、お祭りができた。',
-      aura: '#f2a374',
-      rgb: '242,163,116',
-      serial: '0801'
+      id: 'ikebukuro', tier: 'normal',
+      name: '東上線の綿毛',
+      role: '池袋いかず朝霞で優勝係',
+      quote: '都心まで行かなくても、今夜はここが最強。',
+      headline: '今夜のクリスマスは、地元・朝霞で。',
+      aura: '#cfe2ff', rgb: '207,226,255', serial: '0020'
     },
     {
-      id: 'popo',
-      name: 'ぽぽたん綿毛',
-      role: 'ぽぽたんの親戚（自称）係',
-      quote: '頭が光ってるから、もうほぼぽぽたん。',
-      headline: '今夜、朝霞の綿毛の仲間入り。',
-      aura: '#f5cf74',
-      rgb: '245,207,116',
-      serial: '0218'
-    },
-    {
-      id: 'symbol',
-      name: '並木道の綿毛',
-      role: '普段の並木道、急に映えすぎ係',
-      quote: 'いつもの朝霞が、今夜だけヨーロッパ。',
-      headline: 'いつものシンボルロードが、別世界に。',
-      aura: '#8fdab8',
-      rgb: '143,218,184',
-      serial: '0517'
-    },
-    {
-      id: 'station',
+      id: 'station', tier: 'normal',
       name: 'のりかえ綿毛',
       role: '朝霞台と朝霞まちがえ注意係',
       quote: '会場は朝霞駅！ちゃんとたどり着いた。',
       headline: '東上線に乗って、光の村へきました。',
-      aura: '#a9bbff',
-      rgb: '169,187,255',
-      serial: '0628'
+      aura: '#a9bbff', rgb: '169,187,255', serial: '0628'
     },
     {
-      id: 'limited',
+      id: 'exit', tier: 'normal',
+      name: '南口・東口綿毛',
+      role: '朝霞駅おりて光の方へ歩く係',
+      quote: '迷っても、あかりをたどればちゃんと着く。',
+      headline: 'あかりをたどって、朝霞の村へ。',
+      aura: '#d6ecff', rgb: '214,236,255', serial: '0311'
+    },
+    {
+      id: 'neighbor', tier: 'normal',
+      name: 'おとなり対抗綿毛',
+      role: '和光市にも志木にも負けない係',
+      quote: '住みやすさと今夜の映えは、朝霞の勝ち。',
+      headline: '今夜、東上線いちばんの映えスポット。',
+      aura: '#9be7d0', rgb: '155,231,208', serial: '0248'
+    },
+    {
+      id: 'reading', tier: 'normal',
+      name: '読み方まちがえ綿毛',
+      role: '「あさか」を郡山と言わせない係',
+      quote: '埼玉の朝霞です！今夜めちゃくちゃ光ってます。',
+      headline: '埼玉・朝霞の冬、全国に届け。',
+      aura: '#f6c3a4', rgb: '246,195,164', serial: '0912'
+    },
+    {
+      id: 'kurome', tier: 'normal',
+      name: '黒目川の綿毛',
+      role: '春は黒目川・冬はシンボルロード係',
+      quote: '桜のつぎは、光の綿毛を見にきたよ。',
+      headline: '一年じゅう、朝霞の景色がすき。',
+      aura: '#a8e6cf', rgb: '168,230,207', serial: '0415'
+    },
+    {
+      id: 'saikasai', tier: 'normal',
+      name: '彩夏祭の綿毛',
+      role: '夏は彩夏祭・冬はここ係',
+      quote: '花火のつぎは、頭の綿毛が光る番。',
+      headline: '朝霞の冬にも、お祭りができた。',
+      aura: '#f2a374', rgb: '242,163,116', serial: '0801'
+    },
+    {
+      id: 'naruko', tier: 'normal',
+      name: '鳴子の綿毛',
+      role: '心の中でよさこい鳴らしてる係',
+      quote: '冬のイルミ見ながら、ちょっとリズム刻んでる。',
+      headline: '朝霞の血が、冬もさわいでます。',
+      aura: '#ffba92', rgb: '255,186,146', serial: '0803'
+    },
+    {
+      id: 'popo', tier: 'normal',
+      name: 'ぽぽたん綿毛',
+      role: 'ぽぽたんの親戚（自称）係',
+      quote: '頭が光ってるから、もうほぼぽぽたん。',
+      headline: '今夜、朝霞の綿毛の仲間入り。',
+      aura: '#f5cf74', rgb: '245,207,116', serial: '0218'
+    },
+    {
+      id: 'poposanpo', tier: 'normal',
+      name: 'ぽぽさんぽ綿毛',
+      role: 'ぽぽさんぽ口ずさみ歩く係',
+      quote: '朝霞の歌、気づいたら頭の中で流れてる。',
+      headline: '冬の朝霞を、のんびりおさんぽ。',
+      aura: '#ffe5a5', rgb: '255,229,165', serial: '0600'
+    },
+    {
+      id: 'symbol', tier: 'normal',
+      name: '並木道の綿毛',
+      role: '普段の並木道、急に映えすぎ係',
+      quote: 'いつもの朝霞が、今夜だけヨーロッパ。',
+      headline: 'いつものシンボルロードが、別世界に。',
+      aura: '#8fdab8', rgb: '143,218,184', serial: '0517'
+    },
+    {
+      id: 'forest', tier: 'normal',
+      name: '朝霞の森綿毛',
+      role: 'シンボルロード自慢する係',
+      quote: 'これ本当に朝霞？って言わせたい一枚。',
+      headline: '地元の冬が、こんなにきれいだった。',
+      aura: '#9cd8c8', rgb: '156,216,200', serial: '0529'
+    },
+    {
+      id: 'patrol', tier: 'normal',
+      name: 'パトロール綿毛',
+      role: '朝霞の冬をパトロール中係',
+      quote: '異常なし！会場のあかり、ぜんぶ最高です。',
+      headline: '今夜の朝霞、平和にあかるいです。',
+      aura: '#b6d0ff', rgb: '182,208,255', serial: '0110'
+    },
+    {
+      id: 'lighting', tier: 'normal',
+      name: '18時の綿毛',
+      role: '18時、全員で光らせる係',
+      quote: 'スイッチに指のせて、朝霞を海にする。',
+      headline: '今夜、朝霞に「綿毛の海」がうまれる。',
+      aura: '#ffd97d', rgb: '255,217,125', serial: '1800'
+    },
+    {
+      id: 'limited', tier: 'normal',
       name: '限定400個綿毛',
       role: '限定400個、勝ちとった係',
       virtualRole: '限定400個、画面で装着係',
       quote: '300円の光る綿毛、かわいすぎて優勝。',
       virtualQuote: '売り切れでも、心と画面は光ってる。',
       headline: '400個限定のひかり、つけました。',
-      aura: '#f3b6c6',
-      rgb: '243,182,198',
-      serial: '0400'
+      aura: '#f3b6c6', rgb: '243,182,198', serial: '0300'
     },
     {
-      id: 'ikebukuro',
-      name: '東上線の綿毛',
-      role: '池袋いかず朝霞で優勝係',
-      quote: '都心まで行かなくても、今夜はここが最強。',
-      headline: '今夜のクリスマスは、地元・朝霞で。',
-      aura: '#cfe2ff',
-      rgb: '207,226,255',
-      serial: '0020'
+      id: 'yuge', tier: 'normal',
+      name: '湯気グルメ綿毛',
+      role: '湯気の屋台に吸いよせられる係',
+      quote: 'いい匂いのする方へ、足が勝手に動いた。',
+      headline: 'あったかい冬グルメで、ぽかぽか。',
+      aura: '#f6ad7b', rgb: '246,173,123', serial: '0551'
     },
     {
-      id: 'lighting',
-      name: '18時の綿毛',
-      role: '18時、全員で光らせる係',
-      quote: 'スイッチに指のせて、朝霞を海にする。',
-      headline: '今夜、朝霞に「綿毛の海」がうまれる。',
-      aura: '#ffd97d',
-      rgb: '255,217,125',
-      serial: '1800'
+      id: 'cocoa', tier: 'normal',
+      name: 'あまい香りの綿毛',
+      role: 'ホットココアと甘いもの担当係',
+      quote: '寒い夜に飲むあったかい一杯、しみる〜。',
+      headline: '冬の甘いあかりに、ほっとひと息。',
+      aura: '#f7c5d3', rgb: '247,197,211', serial: '0325'
+    },
+    {
+      id: 'rally', tier: 'normal',
+      name: 'スタンプラリー綿毛',
+      role: 'QR見つける目がプロすぎる係',
+      quote: '8ヶ所めぐって、綿毛のあかり集め中！',
+      headline: 'シンボルロードを歩ききりました。',
+      aura: '#8ce0ba', rgb: '140,224,186', serial: '0805'
+    },
+    {
+      id: 'craft', tier: 'normal',
+      name: 'てづくり綿毛',
+      role: '可愛い冬小物に財布がゆるむ係',
+      quote: '世界にひとつのハンドメイド、見つけちゃった。',
+      headline: 'とっておきの冬の宝物、みつけた。',
+      aura: '#e7bfff', rgb: '231,191,255', serial: '0442'
+    },
+    {
+      id: 'stay', tier: 'normal',
+      name: '帰りたくない綿毛',
+      role: '20時まで居残る気まんまん係',
+      quote: 'きれいすぎて、まだ朝霞から帰りたくない。',
+      headline: '今夜、いちばん遅くまで光っています。',
+      aura: '#a3b8ff', rgb: '163,184,255', serial: '2000'
     }
   ];
 
@@ -496,6 +809,10 @@ button{cursor:pointer}
   const cv = $('#cv'), ctx = cv.getContext('2d');
   const NIGHT = '#06121d';
   const GLINT = new Path2D('M0 -100C2 -16 16 -2 100 0C16 2 2 16 0 100C-2 16 -16 2 -100 0C-16 -2 -2 -16 0 -100Z');
+
+  /* 初期タイプは通常枠からランダム（URL ?type= 指定時はそのタイプ） */
+  const normalIndices = TYPES.map((t, i) => (t.tier === 'normal' ? i : -1)).filter((i) => i >= 0);
+  const initialIdx = normalIndices[Math.floor(Math.random() * normalIndices.length)];
 
   const S = {
     img: null,
@@ -518,40 +835,34 @@ button{cursor:pointer}
     logoBox: null,
     badge: null,
     badgeBox: null,
-    typeIdx: 0,
+    typeIdx: initialIdx,
     shape: 'story',
     zoom: 1,
     cx: 0.5,
     cy: 0.38,
     name: 'ゆい',
-    role: TYPES[0].role,
-    quote: TYPES[0].quote,
-    serial: TYPES[0].serial,
+    serial: TYPES[initialIdx].serial,
     seed: 1212
   };
 
   const roleFor = (t, hbMode) => (hbMode === 'virtual' && t.virtualRole ? t.virtualRole : t.role);
   const quoteFor = (t, hbMode) => (hbMode === 'virtual' && t.virtualQuote ? t.virtualQuote : t.quote);
 
-  /* URLクエリでサンプル見本出力用パラメータに対応 */
+  /* URLクエリ対応（見本撮影・動作確認用） */
   const q = new URLSearchParams(location.search);
   if (q.has('hb') && (q.get('hb') === 'virtual' || q.get('hb') === 'real')) {
     S.hbMode = q.get('hb');
-    if (S.hbMode === 'virtual') { S.hx = 0.516; S.hy = 0.305; S.hs = 0.33; S.hr = 3; }
+    if (S.hbMode === 'virtual') { S.hx = 0.515; S.hy = 0.275; S.hs = 0.31; S.hr = 3; }
   }
   if (q.has('type')) {
     const idx = TYPES.findIndex((t) => t.id === q.get('type'));
     if (idx >= 0) {
       S.typeIdx = idx;
-      S.role = roleFor(TYPES[idx], S.hbMode);
-      S.quote = quoteFor(TYPES[idx], S.hbMode);
       S.serial = TYPES[idx].serial;
     }
   }
   if (q.has('shape') && (q.get('shape') === 'post' || q.get('shape') === 'story')) S.shape = q.get('shape');
   if (q.has('name')) S.name = q.get('name');
-  if (q.has('role')) S.role = q.get('role');
-  if (q.has('quote')) S.quote = q.get('quote');
   if (q.has('bg') && (q.get('bg') === 'road' || q.get('bg') === 'sea')) S.bgMode = q.get('bg');
   if (q.has('sample') && q.get('sample') === 'bare') S.sampleMode = 'bare';
   if (q.has('hx')) S.hx = Number(q.get('hx')) || S.hx;
@@ -668,7 +979,6 @@ button{cursor:pointer}
     };
   };
 
-  /* メインCanvas座標からカードローカル座標へ変換 */
   const toCardPhotoLocal = (gx, gy) => {
     const [W, H] = dims();
     const k = cardSpec(W, H);
@@ -703,6 +1013,9 @@ button{cursor:pointer}
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     const post = S.shape === 'post';
     const T = TYPES[S.typeIdx];
+    const rare = T.tier === 'rare';
+    const roleTxt = roleFor(T, S.hbMode);
+    const quoteTxt = quoteFor(T, S.hbMode);
 
     /* 1. 背景：会場の「光の綿毛の海」（または選択背景） */
     ctx.globalCompositeOperation = 'source-over';
@@ -719,7 +1032,6 @@ button{cursor:pointer}
       ctx.restore();
     }
 
-    /* 背景の上下ビネット＋夜のトーン整え */
     const bgWash = ctx.createLinearGradient(0, 0, 0, H);
     bgWash.addColorStop(0, 'rgba(5,14,24,.78)');
     bgWash.addColorStop(0.22, 'rgba(6,18,29,.42)');
@@ -729,26 +1041,24 @@ button{cursor:pointer}
     ctx.fillStyle = bgWash;
     ctx.fillRect(0, 0, W, H);
 
-    /* 背景にタイプ色のほのかな空気光 */
     const amb = ctx.createRadialGradient(W * 0.5, H * 0.44, 40, W * 0.5, H * 0.44, W * 0.85);
-    amb.addColorStop(0, `rgba(${T.rgb},.16)`);
+    amb.addColorStop(0, `rgba(${T.rgb},${rare ? 0.24 : 0.16})`);
     amb.addColorStop(1, `rgba(${T.rgb},0)`);
     ctx.fillStyle = amb;
     ctx.fillRect(0, 0, W, H);
 
-    /* 背景の繊細な光の粒（周辺中心・控えめ） */
     const rndBg = rng(S.seed + 77);
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
-    const count = post ? 22 : 34;
+    const count = post ? 22 : (rare ? 42 : 34);
     for (let i = 0; i < count; i++) {
       const bx = rndBg() * W;
       const by = rndBg() * H;
       if (Math.abs(bx - W / 2) < W * 0.34 && by > H * 0.22 && by < H * 0.72) continue;
       const br = 14 + rndBg() * 42;
-      const ba = 0.26 + rndBg() * 0.38;
+      const ba = (rare ? 0.34 : 0.26) + rndBg() * 0.38;
       orb(ctx, bx, by, br, ba, T.rgb);
-      if (rndBg() > 0.65) glint(ctx, bx, by, br * 0.55, 0.68);
+      if (rndBg() > 0.62) glint(ctx, bx, by, br * 0.55, 0.72);
     }
     ctx.restore();
 
@@ -785,17 +1095,15 @@ button{cursor:pointer}
     ctx.rotate(k.rot);
     ctx.translate(-k.w / 2, -k.h / 2);
 
-    /* カード背後のオーラグロウ */
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
     const auraG = ctx.createRadialGradient(k.w * 0.5, k.h * 0.45, k.w * 0.15, k.w * 0.5, k.h * 0.45, k.w * 0.78);
-    auraG.addColorStop(0, `rgba(${T.rgb},.24)`);
+    auraG.addColorStop(0, `rgba(${T.rgb},${rare ? 0.32 : 0.24})`);
     auraG.addColorStop(1, `rgba(${T.rgb},0)`);
     ctx.fillStyle = auraG;
     ctx.fillRect(-140, -140, k.w + 280, k.h + 280);
     ctx.restore();
 
-    /* 立体ドロップシャドウ */
     ctx.save();
     ctx.shadowColor = 'rgba(2,7,14,.78)';
     ctx.shadowBlur = 64;
@@ -806,26 +1114,25 @@ button{cursor:pointer}
     ctx.fill();
     ctx.restore();
 
-    /* カード本体クリッピング */
     ctx.save();
     rr(ctx, 0, 0, k.w, k.h, k.r);
     ctx.clip();
 
     const cardBg = ctx.createLinearGradient(0, 0, k.w, k.h);
-    cardBg.addColorStop(0, 'rgba(15,36,54,.92)');
+    cardBg.addColorStop(0, rare ? 'rgba(24,44,58,.93)' : 'rgba(15,36,54,.92)');
     cardBg.addColorStop(0.5, 'rgba(8,22,36,.95)');
     cardBg.addColorStop(1, 'rgba(5,15,26,.97)');
     ctx.fillStyle = cardBg;
     ctx.fillRect(0, 0, k.w, k.h);
 
     const cardGlow = ctx.createRadialGradient(k.w * 0.18, k.h * 0.12, 10, k.w * 0.25, k.h * 0.18, k.w * 0.82);
-    cardGlow.addColorStop(0, `rgba(${T.rgb},.16)`);
+    cardGlow.addColorStop(0, `rgba(${T.rgb},${rare ? 0.24 : 0.16})`);
     cardGlow.addColorStop(1, `rgba(${T.rgb},0)`);
     ctx.fillStyle = cardGlow;
     ctx.fillRect(0, 0, k.w, k.h);
 
-    ctx.strokeStyle = 'rgba(234,215,162,.28)';
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = rare ? 'rgba(255,228,150,.48)' : 'rgba(234,215,162,.28)';
+    ctx.lineWidth = rare ? 2 : 1.5;
     rr(ctx, 18, 18, k.w - 36, k.h - 36, k.r - 14);
     ctx.stroke();
 
@@ -879,35 +1186,32 @@ button{cursor:pointer}
       ctx.translate(cxPos, cyPos);
       ctx.rotate(S.hr * Math.PI / 180);
 
-      /* 本体（自然になじむ柔らかな影つき） */
       ctx.save();
-      ctx.shadowColor = 'rgba(6,18,29,.42)';
-      ctx.shadowBlur = 16;
-      ctx.shadowOffsetY = 6;
+      ctx.shadowColor = 'rgba(4,10,18,.52)';
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 7;
       ctx.drawImage(S.headband, -hw / 2, -hh / 2, hw, hh);
       ctx.restore();
 
-      /* ポンポン部分が選択中のあかりタイプ色にふんわり光る */
+      /* 頭頂部の綿毛LEDがタイプ色＋白い芯光でやさしく発光 */
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
-      const px = hw * 0.04;
-      const py = -hh * 0.265;
-      orb(ctx, px, py, hw * 0.34, 0.44, T.rgb);
-      orb(ctx, px, py, hw * 0.16, 0.36, '255,255,255');
-      glint(ctx, px + hw * 0.09, py - hh * 0.07, hw * 0.09, 0.8);
+      const px = 0;
+      const py = -hh * 0.255;
+      orb(ctx, px, py, hw * 0.34, 0.38, T.rgb);
+      orb(ctx, px, py, hw * 0.16, 0.30, '255,255,255');
+      glint(ctx, px + hw * 0.08, py - hh * 0.06, hw * 0.08, 0.72);
       ctx.restore();
 
       ctx.restore();
     }
 
-    /* 写真のすそに馴染む淡いグラデ */
     const photoShade = ctx.createLinearGradient(0, pr.y + pr.h * 0.66, 0, pr.y + pr.h);
     photoShade.addColorStop(0, 'rgba(6,18,29,0)');
     photoShade.addColorStop(1, 'rgba(6,18,29,.52)');
     ctx.fillStyle = photoShade;
     ctx.fillRect(pr.x, pr.y + pr.h * 0.66, pr.w, pr.h * 0.34);
 
-    /* 写真内の四隅ゴールドL字コーナー */
     const cLen = 22, cPad = 14;
     ctx.strokeStyle = 'rgba(234,215,162,.68)';
     ctx.lineWidth = 2;
@@ -917,7 +1221,7 @@ button{cursor:pointer}
     ctx.moveTo(pr.x + pr.w - cPad - cLen, pr.y + pr.h - cPad); ctx.lineTo(pr.x + pr.w - cPad, pr.y + pr.h - cPad); ctx.lineTo(pr.x + pr.w - cPad, pr.y + pr.h - cPad - cLen);
     ctx.stroke();
 
-    /* 公式円形バッジを使った「入村済スタンプ」右上配置 */
+    /* 公式円形バッジスタンプ */
     const stampR = post ? 62 : 70;
     const stampX = pr.x + pr.w - stampR - 18;
     const stampY = pr.y + stampR + 16;
@@ -949,18 +1253,17 @@ button{cursor:pointer}
 
     ctx.restore(); /* 写真クリップ終了 */
 
-    /* 写真窓の外枠 */
-    ctx.strokeStyle = `rgba(${T.rgb},.62)`;
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = `rgba(${T.rgb},${rare ? 0.85 : 0.62})`;
+    ctx.lineWidth = rare ? 2.5 : 2;
     rr(ctx, pr.x, pr.y, pr.w, pr.h, pr.r);
     ctx.stroke();
 
-    /* あかりタイプピル */
+    /* あかりタイプピル + レア箔バッジ */
     const pillH = Math.round(46 * k.scaleText);
-    const pillFont = `700 ${Math.round(23 * k.scaleText)}px "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif`;
+    const pillFont = `700 ${Math.round(22 * k.scaleText)}px "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif`;
     ctx.font = pillFont;
     const pillText = `✦  ${T.name}`;
-    const pillW = Math.min(pr.w * 0.58, ctx.measureText(pillText).width + 46);
+    const pillW = Math.min(pr.w * 0.56, ctx.measureText(pillText).width + 44);
     ctx.save();
     rr(ctx, pr.x, k.pillY, pillW, pillH, pillH / 2);
     ctx.fillStyle = `rgba(${T.rgb},.16)`;
@@ -971,23 +1274,38 @@ button{cursor:pointer}
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = T.aura;
-    ctx.fillText(pillText, pr.x + 22, k.pillY + pillH / 2 + 1);
+    ctx.fillText(pillText, pr.x + 20, k.pillY + pillH / 2 + 1);
     ctx.restore();
 
-    /* 右横：カチューシャ点灯ステータス */
+    if (rare) {
+      const rx = pr.x + pillW + 10;
+      const rw = Math.round(138 * k.scaleText);
+      ctx.save();
+      const rg = ctx.createLinearGradient(rx, k.pillY, rx + rw, k.pillY + pillH);
+      rg.addColorStop(0, '#f7e5a8');
+      rg.addColorStop(1, '#caa55b');
+      rr(ctx, rx, k.pillY, rw, pillH, pillH / 2);
+      ctx.fillStyle = rg;
+      ctx.fill();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#06121d';
+      ctx.font = `700 ${Math.round(17 * k.scaleText)}px "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif`;
+      ctx.fillText('★★★ RARE', rx + rw / 2, k.pillY + pillH / 2 + 1);
+      ctx.restore();
+    }
+
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = S.hbMode === 'virtual' ? 'rgba(234,215,162,.82)' : 'rgba(255,248,230,.68)';
-    spaced(ctx, '1.5px');
-    ctx.font = `500 ${Math.round(18 * k.scaleText)}px "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif`;
+    ctx.fillStyle = S.hbMode === 'virtual' ? 'rgba(234,215,162,.84)' : 'rgba(255,248,230,.68)';
+    spaced(ctx, '1.2px');
+    ctx.font = `500 ${Math.round(17 * k.scaleText)}px "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif`;
     ctx.fillText(S.hbMode === 'virtual' ? '✦ バーチャル綿毛で参加中' : '綿毛カチューシャ点灯中', pr.x + pr.w, k.pillY + pillH / 2 + 1);
     spaced(ctx, '0px');
 
-    /* パーソナライズ情報エリア */
+    /* パーソナライズ情報エリア（名前のみ手動・係とひと言は自動） */
     let curY = k.infoY;
     const nameTxt = S.name.trim();
-    const roleTxt = S.role.trim();
-    const quoteTxt = S.quote.trim();
     const rowGap = post ? 84 : 98;
 
     if (nameTxt) {
@@ -1007,32 +1325,28 @@ button{cursor:pointer}
       curY += rowGap;
     }
 
-    if (roleTxt) {
-      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-      ctx.fillStyle = 'rgba(234,215,162,.74)';
-      ctx.font = `500 ${Math.round(18 * k.scaleText)}px "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif`;
-      ctx.fillText('かかり', pr.x, curY);
-      drawTextFit(
-        ctx, roleTxt, pr.x + 112, curY + 4, pr.w - 118,
-        Math.round(37 * k.scaleText), Math.round(22 * k.scaleText),
-        (sz) => `700 ${sz}px "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif`,
-        T.aura, 'left'
-      );
-      ctx.strokeStyle = 'rgba(234,215,162,.2)';
-      ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(pr.x, curY + 24); ctx.lineTo(pr.x + pr.w, curY + 24); ctx.stroke();
-      curY += rowGap - (post ? 4 : 6);
-    }
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = 'rgba(234,215,162,.74)';
+    ctx.font = `500 ${Math.round(18 * k.scaleText)}px "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif`;
+    ctx.fillText('かかり', pr.x, curY);
+    drawTextFit(
+      ctx, roleTxt, pr.x + 112, curY + 4, pr.w - 118,
+      Math.round(37 * k.scaleText), Math.round(22 * k.scaleText),
+      (sz) => `700 ${sz}px "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif`,
+      T.aura, 'left'
+    );
+    ctx.strokeStyle = 'rgba(234,215,162,.2)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(pr.x, curY + 24); ctx.lineTo(pr.x + pr.w, curY + 24); ctx.stroke();
+    curY += rowGap - (post ? 4 : 6);
 
-    if (quoteTxt) {
-      const displayQuote = quoteTxt.startsWith('「') ? quoteTxt : `「${quoteTxt}」`;
-      drawTextFit(
-        ctx, displayQuote, pr.x, curY + 6, pr.w,
-        Math.round(28 * k.scaleText), Math.round(20 * k.scaleText),
-        (sz) => `500 ${sz}px "Shippori Mincho","Hiragino Mincho ProN",serif`,
-        'rgba(255,248,230,.92)', 'left'
-      );
-    }
+    const displayQuote = quoteTxt.startsWith('「') ? quoteTxt : `「${quoteTxt}」`;
+    drawTextFit(
+      ctx, displayQuote, pr.x, curY + 6, pr.w,
+      Math.round(28 * k.scaleText), Math.round(20 * k.scaleText),
+      (sz) => `500 ${sz}px "Shippori Mincho","Hiragino Mincho ProN",serif`,
+      'rgba(255,248,230,.92)', 'left'
+    );
 
     /* カード下部：バーコード＋シリアルNo. */
     const bcH = post ? 34 : 40;
@@ -1051,7 +1365,7 @@ button{cursor:pointer}
     ctx.fillText(S.hbMode === 'virtual' ? 'VIRTUAL FLUFF PASS · ASAKA' : 'ASAKA SYMBOL ROAD', pr.x + pr.w, k.footerY + 10);
     spaced(ctx, '0px');
 
-    /* カード表面の斜めガラス光沢ハイライト */
+    /* ガラス光沢 */
     const sheen = ctx.createLinearGradient(0, 0, k.w * 0.85, k.h * 0.75);
     sheen.addColorStop(0, 'rgba(255,255,255,.08)');
     sheen.addColorStop(0.26, 'rgba(255,255,255,.01)');
@@ -1061,19 +1375,18 @@ button{cursor:pointer}
     ctx.fillStyle = sheen;
     ctx.fillRect(0, 0, k.w, k.h);
 
-    ctx.restore(); /* カード本体クリップ終了 */
+    ctx.restore();
 
-    /* カード外周の箔押し風グラデーション縁取り */
     const rim = ctx.createLinearGradient(0, 0, k.w, k.h);
     rim.addColorStop(0, `rgba(${T.rgb},.9)`);
     rim.addColorStop(0.48, 'rgba(234,215,162,.65)');
     rim.addColorStop(1, 'rgba(255,255,255,.28)');
     ctx.strokeStyle = rim;
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth = rare ? 3 : 2.5;
     rr(ctx, 0, 0, k.w, k.h, k.r);
     ctx.stroke();
 
-    ctx.restore(); /* カード回転終了 */
+    ctx.restore();
 
     /* 4. 下部：問いかけフック＋公式ロゴ＋ハッシュタグ */
     ctx.textAlign = 'center';
@@ -1127,12 +1440,10 @@ button{cursor:pointer}
     requestAnimationFrame(() => { queued = false; draw(); });
   };
 
-  /* ---------- UI構築・連動 ---------- */
+  /* ---------- UI同期 ---------- */
   const syncThemeAndInputs = () => {
     const T = TYPES[S.typeIdx];
     document.documentElement.style.setProperty('--aura', T.aura);
-    const radio = document.querySelector(`input[name="type"][value="${T.id}"]`);
-    if (radio) radio.checked = true;
     const shapeRadio = document.querySelector(`input[name="shape"][value="${S.shape}"]`);
     if (shapeRadio) shapeRadio.checked = true;
     const hbRadio = document.querySelector(`input[name="hbMode"][value="${S.hbMode}"]`);
@@ -1140,11 +1451,18 @@ button{cursor:pointer}
     const bgRadio = document.querySelector(`input[name="bg"][value="${S.bgMode}"]`);
     if (bgRadio) bgRadio.checked = true;
 
+    $('#resType').textContent = `✦ ${T.name}`;
+    $('#resRole').textContent = roleFor(T, S.hbMode);
+    $('#resRare').hidden = T.tier !== 'rare';
+    $('#resCount').hidden = T.tier === 'rare';
+    $('#resCount').textContent = `全${TYPES.length}種`;
+
     $('#hbControls').hidden = S.hbMode !== 'virtual';
     $('#hbSize').value = String(S.hs);
     $('#hbSizeVal').textContent = `${Math.round(S.hs * 100)}%`;
     $('#hbRot').value = String(S.hr);
     $('#hbRotVal').textContent = `${S.hr}°`;
+    $('#zoomVal').textContent = `${Math.round(S.zoom * 100)}%`;
 
     $('#hint').textContent = S.hbMode === 'virtual' && S.dragTarget === 'headband'
       ? '画面を指でなぞるとバーチャル綿毛カチューシャを動かせます。二本の指で大きさも変えられます。'
@@ -1153,60 +1471,60 @@ button{cursor:pointer}
     cv.classList.toggle('is-story', S.shape === 'story');
     cv.classList.toggle('is-post', S.shape === 'post');
     $('#inName').value = S.name;
-    $('#inRole').value = S.role;
-    $('#inQuote').value = S.quote;
   };
-
-  const chipWrap = $('#typeChips');
-  TYPES.forEach((t, idx) => {
-    const lbl = document.createElement('label');
-    lbl.className = 'chip';
-    lbl.innerHTML = `<input type="radio" name="type" value="${t.id}" ${idx === S.typeIdx ? 'checked' : ''}><span style="--dot:${t.aura}"><i></i>${t.name}</span>`;
-    lbl.querySelector('input').addEventListener('change', () => {
-      S.typeIdx = idx;
-      S.role = roleFor(t, S.hbMode);
-      S.quote = quoteFor(t, S.hbMode);
-      S.serial = t.serial;
-      syncThemeAndInputs();
-      stale();
-      paint();
-    });
-    chipWrap.appendChild(lbl);
-  });
 
   const live = $('#live');
   const stale = () => { $('#done').hidden = true; };
 
-  /* 1タップあかり診断（ランダム） */
+  /* 1タップ24種ランダム診断（軽快なシャッフル演出つき） */
+  let spinning = false;
+  const pickRandomIndex = (excludeIdx) => {
+    const pool = TYPES.map((_, i) => i).filter((i) => i !== excludeIdx);
+    return pool[Math.floor(Math.random() * pool.length)];
+  };
+
   $('#gacha').addEventListener('click', () => {
-    const choices = TYPES.map((_, i) => i).filter((i) => i !== S.typeIdx);
-    const nextIdx = choices[Math.floor(Math.random() * choices.length)];
-    const T = TYPES[nextIdx];
-    S.typeIdx = nextIdx;
-    S.role = roleFor(T, S.hbMode);
-    S.quote = quoteFor(T, S.hbMode);
-    S.serial = String(100 + Math.floor(Math.random() * 899)).padStart(4, '0');
-    S.seed = 1000 + Math.floor(Math.random() * 9000);
-    syncThemeAndInputs();
+    if (spinning) return;
+    const finalIdx = pickRandomIndex(S.typeIdx);
+    const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
     const btn = $('#gacha');
     btn.classList.add('is-spin');
-    setTimeout(() => btn.classList.remove('is-spin'), 180);
-    live.textContent = `診断結果：${T.name}（${S.role}）`;
-    stale();
-    paint();
+
+    const finish = () => {
+      spinning = false;
+      btn.classList.remove('is-spin');
+      S.typeIdx = finalIdx;
+      const T = TYPES[finalIdx];
+      S.serial = String(100 + Math.floor(Math.random() * 899)).padStart(4, '0');
+      S.seed = 1000 + Math.floor(Math.random() * 9000);
+      syncThemeAndInputs();
+      live.textContent = `診断結果：${T.name}（${roleFor(T, S.hbMode)}）`;
+      stale();
+      paint();
+    };
+
+    if (reduced) { finish(); return; }
+    spinning = true;
+    let step = 0;
+    const timer = setInterval(() => {
+      step += 1;
+      S.typeIdx = pickRandomIndex(S.typeIdx);
+      syncThemeAndInputs();
+      paint();
+      if (step >= 5) {
+        clearInterval(timer);
+        finish();
+      }
+    }, 70);
   });
 
   /* カチューシャモード・調整 */
   document.querySelectorAll('input[name="hbMode"]').forEach((el) => el.addEventListener('change', () => {
-    const prevMode = S.hbMode;
     S.hbMode = el.value;
-    const T = TYPES[S.typeIdx];
-    if (S.role === roleFor(T, prevMode)) S.role = roleFor(T, S.hbMode);
-    if (S.quote === quoteFor(T, prevMode)) S.quote = quoteFor(T, S.hbMode);
     if (!S.img) {
       if (S.hbMode === 'virtual') {
         S.sample = S.sampleBare || S.sampleReal;
-        S.hx = 0.516; S.hy = 0.305; S.hs = 0.33; S.hr = 3;
+        S.hx = 0.515; S.hy = 0.275; S.hs = 0.31; S.hr = 3;
         S.cx = 0.5; S.cy = 0.38; S.zoom = 1;
         $('#zoom').value = '1';
       } else {
@@ -1235,7 +1553,7 @@ button{cursor:pointer}
   });
   $('#hbReset').addEventListener('click', () => {
     if (!S.img && S.hbMode === 'virtual') {
-      S.hx = 0.516; S.hy = 0.305; S.hs = 0.33; S.hr = 3;
+      S.hx = 0.515; S.hy = 0.275; S.hs = 0.31; S.hr = 3;
     } else {
       S.hx = 0.50; S.hy = 0.30; S.hs = 0.46; S.hr = 0;
     }
@@ -1243,7 +1561,7 @@ button{cursor:pointer}
     stale(); paint();
   });
 
-  /* 写真の読み込み（人物＆背景） */
+  /* 写真の読み込み */
   const readToCanvas = async (file) => {
     const im = await load(URL.createObjectURL(file));
     const max = 2400, k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
@@ -1300,13 +1618,14 @@ button{cursor:pointer}
     cv.classList.toggle('is-post', S.shape === 'post');
     stale(); paint();
   }));
-  $('#zoom').addEventListener('input', (e) => { S.zoom = Number(e.target.value); stale(); paint(); });
-
+  $('#zoom').addEventListener('input', (e) => {
+    S.zoom = Number(e.target.value);
+    $('#zoomVal').textContent = `${Math.round(S.zoom * 100)}%`;
+    stale(); paint();
+  });
   $('#inName').addEventListener('input', (e) => { S.name = e.target.value; stale(); paint(); });
-  $('#inRole').addEventListener('input', (e) => { S.role = e.target.value; stale(); paint(); });
-  $('#inQuote').addEventListener('input', (e) => { S.quote = e.target.value; stale(); paint(); });
 
-  /* ---------- 指・マウスで写真またはバーチャルカチューシャを動かす ---------- */
+  /* ---------- 指・マウス操作 ---------- */
   const pts = new Map(); let pinch = 0;
   const gap = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
   cv.addEventListener('pointerdown', (e) => {
@@ -1340,12 +1659,13 @@ button{cursor:pointer}
       const g = gap();
       if (pinch > 0) {
         if (moveHb) {
-          S.hs = Math.min(1.25, Math.max(0.28, S.hs * g / pinch));
+          S.hs = Math.min(1.15, Math.max(0.24, S.hs * g / pinch));
           $('#hbSize').value = String(S.hs);
           $('#hbSizeVal').textContent = `${Math.round(S.hs * 100)}%`;
         } else {
           S.zoom = Math.min(3, Math.max(1, S.zoom * g / pinch));
           $('#zoom').value = String(S.zoom);
+          $('#zoomVal').textContent = `${Math.round(S.zoom * 100)}%`;
         }
       }
       pinch = g;
@@ -1381,11 +1701,12 @@ button{cursor:pointer}
 
   $('#share').addEventListener('click', async () => {
     if (!outFile) return;
+    const T = TYPES[S.typeIdx];
     try {
       await navigator.share({
         files: [outFile],
         title: '光の綿毛 村民パス｜ASAKA Christmas Market 2026',
-        text: `わたしは「${TYPES[S.typeIdx].name}（${S.role}）」でした！あなたの綿毛は何係？ #光の綿毛ヴィレッジ @asaka.cmkt`
+        text: `わたしは「${T.name}（${roleFor(T, S.hbMode)}）」でした！あなたの綿毛は何係？ #光の綿毛ヴィレッジ @asaka.cmkt`
       });
     } catch (e) {
       if (e && e.name !== 'AbortError') live.textContent = '共有をひらけませんでした。「画像を保存する」をお使いください。';
