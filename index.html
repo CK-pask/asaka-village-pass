@@ -394,19 +394,22 @@ input[type="range"]::-moz-range-thumb{
   text-align:center;font-size:.78rem;color:var(--soft);
 }
 
-/* スマホ：入力しながら常にプレビューが見えるよう、上に貼りつける */
+/* スマホ：入力しながら常にプレビューが見えるよう、上に貼りつける（説明の文は貼りつけず流す） */
 @media (max-width:899px){
-  .stage{
-    position:sticky;top:0;z-index:30;gap:6px;
-    padding:8px 0 8px;background:#06121d;
+  .stage{display:contents}
+  .stage__frame{
+    position:sticky;top:0;z-index:30;justify-self:center;max-width:none;
+    padding:8px 0;background:#06121d;
     box-shadow:0 0 0 100vmax #06121d;clip-path:inset(0 -100vmax -14px);
     border-bottom:1px solid var(--line);
   }
-  .stage__canvas{max-height:42svh}
+  .stage__canvas{max-height:58svh;transition:max-height .25s ease,box-shadow .5s ease}
+  .is-typing .stage__canvas{max-height:32svh}
   .stage__tag{display:none}
-  html{scroll-padding-top:50svh}
+  .stage__hint{font-size:.72rem;line-height:1.5;margin-top:-12px}
+  html{scroll-padding-top:62svh}
+  html.is-typing{scroll-padding-top:36svh}
   .draw-res__role{white-space:normal;overflow:visible}
-  .stage__hint{font-size:.68rem;line-height:1.4}
 }
 @media (min-width:900px){
   .maker{grid-template-columns:minmax(0,1fr) minmax(0,450px);gap:52px;align-items:start}
@@ -1381,6 +1384,12 @@ input[type="range"]::-moz-range-thumb{
   };
 
   const live = $('#live');
+
+  /* スマホで文字を打つあいだは、キーボードに隠れないようプレビューを小さくする */
+  document.addEventListener('focusin', (e) => {
+    if (e.target && e.target.matches('input[type="text"]')) document.documentElement.classList.add('is-typing');
+  });
+  document.addEventListener('focusout', () => document.documentElement.classList.remove('is-typing'));
   const stale = () => { $('#done').hidden = true; };
 
   /* 1タップで村民名と係を決める（軽快なシャッフル演出つき） */
