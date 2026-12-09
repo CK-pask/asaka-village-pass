@@ -394,6 +394,20 @@ input[type="range"]::-moz-range-thumb{
   text-align:center;font-size:.78rem;color:var(--soft);
 }
 
+/* スマホ：入力しながら常にプレビューが見えるよう、上に貼りつける */
+@media (max-width:899px){
+  .stage{
+    position:sticky;top:0;z-index:30;gap:6px;
+    padding:8px 0 8px;background:#06121d;
+    box-shadow:0 0 0 100vmax #06121d;clip-path:inset(0 -100vmax -14px);
+    border-bottom:1px solid var(--line);
+  }
+  .stage__canvas{max-height:42svh}
+  .stage__tag{display:none}
+  html{scroll-padding-top:50svh}
+  .draw-res__role{white-space:normal;overflow:visible}
+  .stage__hint{font-size:.68rem;line-height:1.4}
+}
 @media (min-width:900px){
   .maker{grid-template-columns:minmax(0,1fr) minmax(0,450px);gap:52px;align-items:start}
   .stage{position:sticky;top:24px}
